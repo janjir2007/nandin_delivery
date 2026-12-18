@@ -39,6 +39,8 @@ module.exports = sequelize.define('Order', {
   deliveryFee: int(0),
   total: int(0),
   refundAmount: int(0),
+  // Төлсний дараа жинлээд дүн өссөн бол хүргэлтийн үед авах зөрүү
+  dueAmount: int(0),
   pointsEarned: int(0),
   cancelReason: str(),
   rejectReason: str(),

@@ -8,4 +8,7 @@ module.exports = sequelize.define('SmsCode', {
   codeHash: need(),
   expiresAt: need(DataTypes.DATE),
   attempts: int(0),
+  // Өдрийн хязгаар (УБ-ын өдрөөр): тухайн өдөр хэдэн код илгээсэн
+  sentDay: { type: DataTypes.DATEONLY, allowNull: true },
+  sentCount: int(0),
 }, { indexes: [{ unique: true, name: 'sms_codes_phone_uq', fields: ['phone'] }] });

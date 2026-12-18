@@ -5,6 +5,8 @@ const h = require('./helpers');
 before(h.setup);
 after(h.teardown);
 
+const expectSend = (res) => assert.equal(res.status, 200, JSON.stringify(res.body));
+
 const hidden = (obj) => {
   const json = JSON.stringify(obj);
   return !/pinHash|passwordHash|tokenVersion|codeHash/.test(json);
@@ -75,6 +77,31 @@ test('phone validation and send-code limit (5 per phone / 15 min)', async () => 
   const blocked = await h.api('POST', '/api/app/auth/send-code', { body: { phone } });
   assert.equal(blocked.status, 429);
   assert.match(blocked.body.message, /хэт олон/);
+});
+
+test('SMS: at most 10 codes per phone per UB day', async () => {
+  const phone = h.nextPhone();
+  // Өмнө нь өнөөдөр 9 удаа илгээсэн гэж тавина (15 минутын хязгаарт хүрэхгүйн тулд)
+  expectSend(await h.api('POST', '/api/app/auth/send-code', { body: { phone } }));
+  await h.db.SmsCode.update({ sentCount: 9 }, { where: { phone } });
+  expectSend(await h.api('POST', '/api/app/auth/send-code', { body: { phone } }));
+  assert.equal((await h.db.SmsCode.findOne({ where: { phone } })).sentCount, 10);
+  const blocked = await h.api('POST', '/api/app/auth/send-code', { body: { phone } });
+  assert.equal(blocked.status, 429);
+  assert.match(blocked.body.message, /Маргааш/);
+  // Амжилттай нэвтэрсэн ч тоолуур тэглэгдэхгүй
+  assert.equal((await h.api('POST', '/api/app/auth/verify', { body: { phone, code: '1234' } })).status, 200);
+  assert.equal((await h.api('POST', '/api/app/auth/send-code', { body: { phone } })).status, 429);
+  // Өөр утсанд нөлөөлөхгүй
+  expectSend(await h.api('POST', '/api/app/auth/send-code', { body: { phone: h.nextPhone() } }));
+  // Дараагийн өдөр (УБ) дахин болно
+  h.at('09:00', h.dates.addDays(h.realToday, 1));
+  try {
+    expectSend(await h.api('POST', '/api/app/auth/send-code', { body: { phone } }));
+    assert.equal((await h.db.SmsCode.findOne({ where: { phone } })).sentCount, 1);
+  } finally {
+    h.at('12:00');
+  }
 });
 
 test('staff login with code + PIN; code is case-insensitive; inactive staff cannot log in', async () => {

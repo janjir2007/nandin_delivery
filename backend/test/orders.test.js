@@ -459,6 +459,95 @@ test('QPay mock: invoice + QR, /pay/mock marks paid; cancelling a paid order ref
   assert.equal(cx.body.refundAmount, 34900);
 });
 
+test('QPay orders cannot start preparing until paid; cash and card can', async () => {
+  const c = await h.customer();
+  const z2 = await h.product('z2');
+  const store = await h.staff('D-01');
+  const admin = await h.admin();
+  const o = await h.order(c, { items: [{ productId: z2.id }], paymentMethod: 'qpay' });
+  const blocked = await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'preparing' } });
+  assert.equal(blocked.status, 409);
+  assert.match(blocked.body.message, /QPay төлбөр хийгдээгүй/);
+  assert.equal((await h.api('POST', `/api/admin/orders/${o.id}/status`, { token: admin, body: { status: 'preparing' } })).status, 409);
+  assert.equal((await h.db.OrderEvent.count({ where: { orderId: o.id } })), 1);
+  // Төлөгдөөгүй QPay захиалгыг татгалзаж болно
+  const inv = await h.api('POST', `/api/app/orders/${o.id}/pay`, { token: c.token });
+  await h.api('POST', inv.body.mockPayPath);
+  const ok = await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'preparing' } });
+  assert.equal(ok.status, 200);
+
+  for (const paymentMethod of ['cash', 'card']) {
+    const x = await h.order(c, { items: [{ productId: z2.id }], paymentMethod });
+    assert.equal((await h.api('POST', `/api/staff/orders/${x.id}/status`, { token: store, body: { status: 'preparing' } })).status, 200, paymentMethod);
+  }
+  const unpaid = await h.order(c, { items: [{ productId: z2.id }], paymentMethod: 'qpay' });
+  assert.equal((await h.api('POST', `/api/staff/orders/${unpaid.id}/status`, { token: store, body: { status: 'cancelled', reason: 'Хэт завгүй' } })).status, 200);
+});
+
+test('weighing a paid order up saves dueAmount; store and courier see it; collected on delivery', async () => {
+  const c = await h.customer();
+  const p8 = await h.product('p8');
+  const store = await h.staff('D-01');
+  const k1 = await h.staff('K-01');
+  const o = await h.order(c, { items: [{ productId: p8.id, kg: 1.5 }], paymentMethod: 'qpay' });
+  const inv = await h.api('POST', `/api/app/orders/${o.id}/pay`, { token: c.token });
+  await h.api('POST', inv.body.mockPayPath);
+  const paidAmount = 59850 + 5000;
+
+  let r = await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'preparing' } });
+  assert.equal(r.body.toCollect, 0);
+  r = await h.api('POST', `/api/staff/orders/${o.id}/items/${o.items[0].id}/weigh`, { token: store, body: { kg: 1.7 } });
+  assert.equal(r.body.total, Math.round(39900 * 1.7) + 5000);
+  assert.equal(r.body.paidAmount, paidAmount);
+  assert.equal(r.body.dueAmount, Math.round(39900 * 1.7) - 59850);
+  assert.equal(r.body.dueAmount, 7980);
+  assert.equal(r.body.refundAmount, 0);
+  assert.equal(r.body.toCollect, 7980);
+
+  await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'ready' } });
+  const courierView = await h.api('GET', `/api/staff/orders/${o.id}`, { token: k1 });
+  assert.equal(courierView.body.dueAmount, 7980);
+  assert.equal(courierView.body.toCollect, 7980);
+  const adminView = await h.api('GET', `/api/admin/orders/${o.id}`, { token: await h.admin() });
+  assert.equal(adminView.body.toCollect, 7980);
+  const list = await h.api('GET', '/api/staff/orders?scope=available', { token: k1 });
+  assert.equal(list.body.find((x) => x.id === o.id).toCollect, 7980);
+
+  await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: k1, body: { status: 'on_the_way' } });
+  const done = await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: k1, body: { status: 'delivered' } });
+  assert.equal(done.body.paidAmount, done.body.total);
+  assert.equal(done.body.dueAmount, 0);
+  assert.equal(done.body.toCollect, 0);
+});
+
+test('weighing a paid order down gives a refund, not a due amount; unpaid orders collect the total', async () => {
+  const c = await h.customer();
+  const p8 = await h.product('p8');
+  const store = await h.staff('D-01');
+  const o = await h.order(c, { items: [{ productId: p8.id, kg: 1.5 }], paymentMethod: 'qpay' });
+  const inv = await h.api('POST', `/api/app/orders/${o.id}/pay`, { token: c.token });
+  await h.api('POST', inv.body.mockPayPath);
+  await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'preparing' } });
+  let r = await h.api('POST', `/api/staff/orders/${o.id}/items/${o.items[0].id}/weigh`, { token: store, body: { kg: 1.8 } });
+  assert.equal(r.body.dueAmount, 11970);
+  // Дахин жинлээд буурвал зөрүү арилж, буцаалт болно
+  r = await h.api('POST', `/api/staff/orders/${o.id}/items/${o.items[0].id}/weigh`, { token: store, body: { kg: 1.4 } });
+  assert.equal(r.body.dueAmount, 0);
+  assert.equal(r.body.refundAmount, 59850 - 55860);
+  assert.equal(r.body.toCollect, 0);
+  // Цуцлахад зөрүү үлдэхгүй
+  await h.api('POST', `/api/staff/orders/${o.id}/items/${o.items[0].id}/weigh`, { token: store, body: { kg: 1.8 } });
+  const cx = await h.api('POST', `/api/staff/orders/${o.id}/status`, { token: store, body: { status: 'cancelled', reason: 'Хаяг буруу' } });
+  assert.equal(cx.body.dueAmount, 0);
+  assert.equal(cx.body.refundAmount, cx.body.paidAmount);
+
+  const cash = await h.order(c, { items: [{ productId: p8.id, kg: 1.5 }] });
+  await h.api('POST', `/api/staff/orders/${cash.id}/status`, { token: store, body: { status: 'preparing' } });
+  r = await h.api('POST', `/api/staff/orders/${cash.id}/items/${cash.items[0].id}/weigh`, { token: store, body: { kg: 1.7 } });
+  assert.equal(r.body.dueAmount, 0);
+  assert.equal(r.body.toCollect, r.body.total);
+});
+
 test('store lists active orders and can filter by status/type', async () => {
   const c = await h.customer();
   const z2 = await h.product('z2');
