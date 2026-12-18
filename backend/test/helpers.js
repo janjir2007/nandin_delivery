@@ -31,6 +31,7 @@ const at = (hhmm, ymd = realToday) => {
 at('12:00');
 
 let server;
+let seededTs;
 let base;
 let ipSeq = 0;
 let phoneSeq = 0;
@@ -42,6 +43,10 @@ async function setup() {
   await createDatabase(TEST_DB);
   await migrate({ force: true });
   await db.sequelize.transaction((t) => seed(t, { admin: false }));
+  // Seed нь demo-ийн өдрүүдийг (2027-02-01–06) тавьсан эсэх, дараа нь тестэд өнөөдрөөс 30 хоног нээнэ
+  const s = await db.Setting.findByPk(1);
+  seededTs = { tsFrom: s.tsFrom, tsTo: s.tsTo };
+  await s.update({ tsFrom: realToday, tsTo: dates.addDays(realToday, 30) });
   await new Promise((resolve) => {
     server = app.listen(0, '127.0.0.1', resolve);
   });
@@ -131,6 +136,6 @@ async function order(c, body) {
 const setOrderStatus = (id, status, reason) => db.Order.update({ status, ...(reason && { cancelReason: reason }) }, { where: { id } });
 
 module.exports = {
-  setup, teardown, api, expectOk, customer, staff, admin, product, order, setOrderStatus, nextIp, nextPhone, at, realToday, db, dates,
+  setup, teardown, seededTs: () => seededTs, api, expectOk, customer, staff, admin, product, order, setOrderStatus, nextIp, nextPhone, at, realToday, db, dates,
   base: () => base,
 };

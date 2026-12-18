@@ -107,6 +107,9 @@ export type Settings = {
   hours: string;
   deliveryFee: number;
   soundOn: boolean;
+  /** Цагаан сарын хүргэх өдрүүд (YYYY-MM-DD, хоёулаа орно). null бол урьдчилсан захиалга авахгүй. */
+  tsFrom: string | null;
+  tsTo: string | null;
 };
 
 export type Summary = {

@@ -134,6 +134,7 @@ test('Tsagaan Sar buuz gets the kg discount (demo: 18 kg = 5×3 + 2 + 1, 7%)', (
   assert.equal(line.discountPct, 7);
   assert.equal(line.total, Math.round(26000 * 18 * 0.93));
   assert.equal(line.total, 435240);
+  assert.equal(line.fullTotal, 26000 * 18);
   assert.equal(pr.priceLine(buuzTs, { kg: 4 }).discountPct, 0);
   assert.equal(pr.priceLine(buuzTs, { kg: 35 }).total, Math.round(26000 * 35 * 0.9));
 });
@@ -146,6 +147,7 @@ test('Tsagaan Sar discount counts total kg of all ts packs in the order', () => 
   assert.equal(lines[0].total, Math.round(78000 * 0.97));
   assert.equal(lines[1].total, Math.round(72000 * 0.97));
   assert.equal(lines[2].total, 32900);
+  assert.deepEqual(lines.map((l) => l.fullTotal), [78000, 72000, 32900]);
   // 10 + 10 кг = 20 кг → 7%
   const big = pr.applyTsDiscount([pr.priceLine(buuzTs, { kg: 10 }), pr.priceLine(bansh, { kg: 10 })]);
   assert.deepEqual(big.map((l) => l.discountPct), [7, 7]);

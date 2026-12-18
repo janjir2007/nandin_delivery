@@ -209,6 +209,41 @@ test('Tsagaan Sar order: day only, future, ts products only, kg discount, store 
   assert.equal(two.subtotal, 2 * Math.round(78000 * 0.97));
 });
 
+test('Tsagaan Sar delivery day must be inside the settings range', async () => {
+  const c = await h.customer();
+  const buuz = await h.product('buuz0');
+  const body = (deliveryDate) => ({
+    addressId: c.addressId, paymentMethod: 'cash', type: 'ts', deliveryDate, items: [{ productId: buuz.id, kg: 2 }],
+  });
+  const s = await h.db.Setting.findByPk(1);
+  const saved = { tsFrom: s.tsFrom, tsTo: s.tsTo };
+  try {
+    await s.update({ tsFrom: h.dates.addDays(h.realToday, 5), tsTo: h.dates.addDays(h.realToday, 7) });
+    for (const day of [4, 8, 40]) {
+      const res = await h.api('POST', '/api/app/orders', { token: c.token, body: body(h.dates.addDays(h.realToday, day)) });
+      assert.equal(res.status, 400, `day +${day}`);
+      assert.match(res.body.message, /хооронд хүргэнэ/);
+    }
+    for (const day of [5, 7]) {
+      const ok = await h.api('POST', '/api/app/orders', { token: c.token, body: body(h.dates.addDays(h.realToday, day)) });
+      assert.equal(ok.status, 201, ok.body.message);
+    }
+    // Өнгөрсөн өдөр муж дотор байсан ч маргаашаас хойш л
+    await s.update({ tsFrom: h.dates.addDays(h.realToday, -3), tsTo: h.dates.addDays(h.realToday, 3) });
+    assert.match((await h.api('POST', '/api/app/orders', { token: c.token, body: body(h.realToday) })).body.message, /маргаашаас/);
+
+    // Тохируулаагүй бол урьдчилсан захиалга авахгүй (энгийн захиалга хэвээр)
+    await s.update({ tsFrom: null, tsTo: null });
+    const closed = await h.api('POST', '/api/app/orders', { token: c.token, body: body(h.dates.addDays(h.realToday, 1)) });
+    assert.equal(closed.status, 400);
+    assert.match(closed.body.message, /авахгүй байна/);
+    const z2 = await h.product('z2');
+    assert.equal((await h.order(c, { items: [{ productId: z2.id }] })).type, 'normal');
+  } finally {
+    await s.update(saved);
+  }
+});
+
 test('full flow: store → courier → delivered; every step is an OrderEvent; points added', async () => {
   const c = await h.customer();
   const z2 = await h.product('z2');
