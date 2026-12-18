@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nandin_app/api.dart';
+import 'package:nandin_app/labels.dart';
 import 'package:nandin_app/main.dart';
 import 'package:nandin_app/models.dart';
 import 'package:nandin_app/state.dart';
@@ -30,6 +31,12 @@ class FakeBackend {
   bool offline = false;
 
   FakeBackend() {
+    // Цагаан сарын хүргэх өдрүүд: өнөөдрөөс хамааруулж (тест хугацаа дуусахгүй)
+    final now = DateTime.now();
+    String day(int add) => isoDate(DateTime(now.year, now.month, now.day + add));
+    (catalog['settings'] as Map<String, dynamic>)
+      ..['tsFrom'] = day(1)
+      ..['tsTo'] = day(6);
     on('GET /api/app/settings', (_, _) => catalog['settings']);
     on('GET /api/app/animals', (_, _) => catalog['animals']);
     on('GET /api/app/products', (_, _) => catalog['products']);

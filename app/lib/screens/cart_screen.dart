@@ -164,8 +164,8 @@ class _CartScreenState extends State<CartScreen> {
       title: 'Аль өдөр хүргэх вэ?',
       builder: (ctx) {
         final cart = CartScope.of(ctx);
-        final days = tsDays(DateTime.now());
-        if (days.isEmpty) return const Text('Цагаан сарын захиалгын хугацаа дууссан.', style: mute);
+        final days = tsDays(AppScope.of(ctx).settings, DateTime.now());
+        if (days.isEmpty) return const Text('Цагаан сарын урьдчилсан захиалга одоогоор авахгүй байна.', style: mute);
         return GridView.count(
           crossAxisCount: 3,
           mainAxisSpacing: 8,

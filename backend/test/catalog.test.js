@@ -64,8 +64,17 @@ test('filters: category, animal, search; product detail', async () => {
 test('settings: hours, fee, open now', async () => {
   const s = await h.api('GET', '/api/app/settings');
   assert.deepEqual(s.body, {
-    isOpen: true, openNow: true, openHour: 10, closeHour: 21, hours: '10:00–21:00', deliveryFee: 5000,
+    isOpen: true,
+    openNow: true,
+    openHour: 10,
+    closeHour: 21,
+    hours: '10:00–21:00',
+    deliveryFee: 5000,
+    tsFrom: h.realToday,
+    tsTo: h.dates.addDays(h.realToday, 30),
   });
+  // Seed: demo-ийн Цагаан сарын өдрүүд
+  assert.deepEqual(h.seededTs(), { tsFrom: '2027-02-01', tsTo: '2027-02-06' });
   h.at('21:30');
   assert.equal((await h.api('GET', '/api/app/settings')).body.openNow, false);
   h.at('12:00');

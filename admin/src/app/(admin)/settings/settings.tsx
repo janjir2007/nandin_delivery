@@ -27,6 +27,9 @@ function SettingsForm({ s }: { s: Settings }) {
   const owner = useAdmin().role === "owner";
   const { busy, run } = useBusy();
   const [fee, setFee] = useState(String(s.deliveryFee));
+  const [tsFrom, setTsFrom] = useState(s.tsFrom ?? "");
+  const [tsTo, setTsTo] = useState(s.tsTo ?? "");
+  const tsChanged = tsFrom !== (s.tsFrom ?? "") || tsTo !== (s.tsTo ?? "");
   const save = (body: Partial<Settings>, message = "Хадгаллаа") =>
     run(async () => {
       try {
@@ -86,6 +89,43 @@ function SettingsForm({ s }: { s: Settings }) {
             Хадгалах
           </button>
         </form>
+        <form
+          className="ln"
+          style={{ flexWrap: "wrap", gap: 8, padding: "8px 0" }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!tsFrom !== !tsTo) return toast("Эхний ба сүүлийн өдрийг хоёуланг нь сонгоно уу.");
+            if (tsFrom && tsFrom > tsTo) return toast("Сүүлийн өдөр эхний өдрөөс хойш байна.");
+            save({ tsFrom: tsFrom || null, tsTo: tsTo || null }, tsFrom ? "Цагаан сарын өдрүүд хадгалагдлаа" : "Цагаан сарын урьдчилсан захиалга хаагдлаа");
+          }}
+        >
+          <span className="g" style={{ flexBasis: "100%" }}>
+            <b>Цагаан сарын хүргэх өдрүүд</b>
+            <br />
+            <span className="mute s">
+              Захиалагч энэ хугацаанаас өдрөө сонгоно (31 хоног хүртэл). Хоосон бол урьдчилсан захиалга авахгүй.
+            </span>
+          </span>
+          <input className="fi" type="date" aria-label="Цагаан сарын эхний өдөр" value={tsFrom} disabled={!owner} onChange={(e) => setTsFrom(e.target.value)} />
+          –
+          <input className="fi" type="date" aria-label="Цагаан сарын сүүлийн өдөр" value={tsTo} min={tsFrom || undefined} disabled={!owner} onChange={(e) => setTsTo(e.target.value)} />
+          <button type="submit" className="mini2" disabled={!owner || busy || !tsChanged}>
+            Хадгалах
+          </button>
+          {(tsFrom || tsTo) && (
+            <button
+              type="button"
+              className="mini2"
+              disabled={!owner || busy}
+              onClick={() => {
+                setTsFrom("");
+                setTsTo("");
+              }}
+            >
+              Цэвэрлэх
+            </button>
+          )}
+        </form>
         <div className="ln">
           <span className="g">
             <b>Шинэ захиалгын дуу</b>
@@ -96,7 +136,7 @@ function SettingsForm({ s }: { s: Settings }) {
           <Switch checked={s.soundOn} label="Шинэ захиалгын дуу" disabled={busy} onChange={(v) => save({ soundOn: v })} />
         </div>
       </div>
-      {!owner && <p className="note">Ажлын цаг, хүргэлтийн төлбөрийг зөвхөн эзэмшигч өөрчилнө.</p>}
+      {!owner && <p className="note">Ажлын цаг, хүргэлтийн төлбөр, Цагаан сарын өдрүүдийг зөвхөн эзэмшигч өөрчилнө.</p>}
     </>
   );
 }

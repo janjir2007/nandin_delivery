@@ -41,7 +41,7 @@ lib/
   models.dart   JSON → Dart (Product, CartLine, CartPreview, Order, …)
   state.dart    AppState (нэвтрэлт, каталог, хаяг, дуртай, идэвхтэй захиалга), CartState (сагс + /cart/preview)
   theme.dart    demo-ийн өнгө, Geologica, анимацийн муруй
-  config.dart   API_URL, Цагаан сарын хүргэх өдрүүд
+  config.dart   API_URL
   labels.dart   мөнгө, кг, төлөв, текст
   screens/      shell (табууд), auth, home, menu, product, ts, cart, pay, order, profile
   widgets/      ui, motion (хуудас шилжих, stagger, pop, сагс руу нисэх), art (SVG), animal_picker, …
@@ -66,5 +66,6 @@ assets/
 
 - QPay: эхлээд захиалга үүснэ, дараа нь төлнө (төлөөгүй бол хянах хуудсанд "QPay-ээр төлөх"). Банкны карт, бэлэн мөнгө хүргэлтийн үед төлөгдөнө.
 - Ажлын цагаас гадуур энгийн захиалга өгөхгүй (сервер 409 буцаана). Цагаан сарын урьдчилсан захиалга авна.
+- Цагаан сарын хүргэх өдрүүдийг админ Тохиргоонд тавина (`tsFrom`–`tsTo`); апп `/api/app/settings`-ээс уншиж, маргаашаас хойших өдрүүдийг сонгуулна. Тохируулаагүй бол баннер нуугдана.
 - Газрын зураг: одоогоор жишээ маршрут (MAPS_MODE=mock), хаягийн цэг сонгохгүй. 5-р алхамд.
 - Хүлээн авах код, үнэлгээ, eBarimt, долоо хоног бүр давтах — backend-д байхгүй тул энэ алхамд ороогүй.

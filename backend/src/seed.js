@@ -33,7 +33,11 @@ async function seed(transaction, { admin = true } = {}) {
     }
   }
 
-  await getSettings(transaction);
+  // Цагаан сарын хүргэх өдрүүд (demo TSD: 2/1–2/6). Админ өөрчилсөн бол хөндөхгүй.
+  const settings = await getSettings(transaction);
+  if (!settings.tsFrom && !settings.tsTo && data.settings) {
+    await settings.update({ tsFrom: data.settings.tsFrom, tsTo: data.settings.tsTo }, { transaction });
+  }
 
   const categories = {};
   for (const c of data.categories) categories[c.key] = await ensure(Category, { key: c.key }, c, 'categories');

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
-import 'config.dart';
 import 'labels.dart';
 import 'models.dart';
 
@@ -75,6 +74,7 @@ class AppState extends ChangeNotifier {
     try {
       final results = await Future.wait([api.get('/settings'), api.get('/animals'), api.get('/products')]);
       settings = ShopSettings.fromJson(results[0]);
+      cart._checkTsDay();
       animals = pageItems(results[1]).map(Animal.fromJson).toList();
       products = pageItems(results[2]).map(Product.fromJson).toList();
       catalogLoaded = true;
@@ -90,6 +90,7 @@ class AppState extends ChangeNotifier {
   Future<void> refreshSettings() async {
     try {
       settings = ShopSettings.fromJson(await api.get('/settings'));
+      cart._checkTsDay();
       notifyListeners();
     } on ApiException catch (_) {
       // Хуучин утгаараа үлдэнэ
@@ -557,6 +558,11 @@ class CartState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Сонгосон өдөр админы шинэ мужаас гадуур болсон бол дахин сонгуулна
+  void _checkTsDay() {
+    if (tsDay != null && !tsDays(app.settings, DateTime.now()).contains(tsDay)) tsDay = null;
+  }
+
   void setTsDay(String day) {
     tsDay = day;
     notifyListeners();
@@ -652,13 +658,23 @@ List<String> deliverySlots(ShopSettings s, DateTime now) {
   return [asapLabel, slotAt(0), slotAt(1)];
 }
 
-/// Цагаан сарын хүргэх өдрүүд: [tsLastDay] хүртэлх [tsDayCount] өдөр, маргаашаас хойш.
-List<String> tsDays(DateTime now) {
-  final today = DateTime(now.year, now.month, now.day);
-  return [for (var i = tsDayCount - 1; i >= 0; i--) DateTime(tsLastDay.year, tsLastDay.month, tsLastDay.day - i)]
-      .where((d) => d.isAfter(today))
-      .map(isoDate)
-      .toList();
+/// Цагаан сарын хүргэх өдрүүд: тохиргооны tsFrom–tsTo (админ тохируулна) дотроос маргаашаас хойших нь.
+/// Тохируулаагүй эсвэл хугацаа нь өнгөрсөн бол хоосон (урьдчилсан захиалга авахгүй).
+List<String> tsDays(ShopSettings s, DateTime now) {
+  final from = s.tsFrom == null ? null : DateTime.tryParse(s.tsFrom!);
+  final to = s.tsTo == null ? null : DateTime.tryParse(s.tsTo!);
+  if (from == null || to == null) return const [];
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+  final days = <String>[];
+  // Сервер 31 хоногоос урт мужийг зөвшөөрөхгүй; энд ч хязгаарлана
+  for (
+    var d = from.isBefore(tomorrow) ? tomorrow : DateTime(from.year, from.month, from.day);
+    !d.isAfter(to) && days.length < 31;
+    d = DateTime(d.year, d.month, d.day + 1)
+  ) {
+    days.add(isoDate(d));
+  }
+  return days;
 }
 
 class AppScope extends InheritedNotifier<AppState> {

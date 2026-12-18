@@ -9,7 +9,7 @@ const {
 const pricing = require('./pricing');
 const { assertTransition } = require('./orderStatus');
 const { productInclude, sellable } = require('./catalog');
-const { getSettings, isOpenNow } = require('./hours');
+const { getSettings, isOpenNow, tsDayAllowed } = require('./hours');
 const { clock, today } = require('./dates');
 const { validate } = require('./validate');
 const { bad, conflict, notFound } = require('./errors');
@@ -92,6 +92,10 @@ function checkWhen(type, data, settings) {
   if (type === 'ts') {
     if (!data.deliveryDate) throw bad('Цагаан сарын захиалгад хүргэх өдрөө сонгоно уу.');
     if (data.deliveryDate <= today()) throw bad('Хүргэх өдөр маргаашаас хойш байна.');
+    if (!settings.tsFrom || !settings.tsTo) throw bad('Цагаан сарын урьдчилсан захиалга одоогоор авахгүй байна.');
+    if (!tsDayAllowed(settings, data.deliveryDate)) {
+      throw bad(`Цагаан сарын захиалгыг ${settings.tsFrom}–${settings.tsTo} хооронд хүргэнэ.`);
+    }
     return { deliveryDate: data.deliveryDate, asap: false, timeSlot: '' };
   }
   if (!isOpenNow(settings, clock.now())) {

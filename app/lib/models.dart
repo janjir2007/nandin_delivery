@@ -63,6 +63,10 @@ class ShopSettings {
   final String hours;
   final int deliveryFee;
 
+  /// Цагаан сарын хүргэх өдрүүд (yyyy-MM-dd, хоёулаа орно). null бол урьдчилсан захиалга авахгүй.
+  final String? tsFrom;
+  final String? tsTo;
+
   const ShopSettings({
     this.isOpen = true,
     this.openNow = true,
@@ -70,6 +74,8 @@ class ShopSettings {
     this.closeHour = 21,
     this.hours = '10:00–21:00',
     this.deliveryFee = 5000,
+    this.tsFrom,
+    this.tsTo,
   });
 
   factory ShopSettings.fromJson(dynamic json) {
@@ -81,6 +87,8 @@ class ShopSettings {
       closeHour: _int(j['closeHour'] ?? 21),
       hours: _str(j['hours']),
       deliveryFee: _int(j['deliveryFee']),
+      tsFrom: j['tsFrom'] is String ? j['tsFrom'] as String : null,
+      tsTo: j['tsTo'] is String ? j['tsTo'] as String : null,
     );
   }
 }

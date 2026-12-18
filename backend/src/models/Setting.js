@@ -1,3 +1,4 @@
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 const { DELIVERY_FEE } = require('../config/constants');
 const { int, bool } = require('./fields');
@@ -9,4 +10,7 @@ module.exports = sequelize.define('Setting', {
   isOpen: bool(true),
   deliveryFee: { ...int(DELIVERY_FEE), validate: { min: 0 } },
   soundOn: bool(true),
+  // Цагаан сарын урьдчилсан захиалгыг хүргэх өдрүүд (хоёулаа орно). null бол урьдчилсан захиалга авахгүй.
+  tsFrom: { type: DataTypes.DATEONLY, allowNull: true },
+  tsTo: { type: DataTypes.DATEONLY, allowNull: true },
 });

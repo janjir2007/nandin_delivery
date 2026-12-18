@@ -278,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final hot = app.inCategory('hot')..sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     final frozen = app.inCategory('frozen')..sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     final other = app.inCategory('raw').where((p) => p.animal == null).toList();
-    final tsOn = app.inCategory('ts').isNotEmpty && tsDays(DateTime.now()).isNotEmpty;
+    final tsOn = app.inCategory('ts').isNotEmpty && tsDays(app.settings, DateTime.now()).isNotEmpty;
     return Container(
       padding: const EdgeInsets.only(top: 20),
       decoration: const BoxDecoration(

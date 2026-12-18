@@ -140,6 +140,44 @@ test('settings: open/close, hours, delivery fee; fee applies to new orders', asy
   }
 });
 
+test('settings: Tsagaan Sar delivery days (owner only, validated, shown to the app)', async () => {
+  const owner = await h.admin();
+  const plain = await h.admin('staff');
+  const put = (token, body) => h.api('PUT', '/api/admin/settings', { token, body });
+  const before = (await h.api('GET', '/api/admin/settings', { token: owner })).body;
+  try {
+    assert.equal((await put(plain, { tsFrom: '2027-02-01', tsTo: '2027-02-06' })).status, 403);
+    const bads = [
+      [{ tsFrom: '2027-02-06', tsTo: '2027-02-01' }, /эхний өдрөөс хойш/],
+      [{ tsFrom: '2027-02-01', tsTo: null }, /хоёуланг нь/],
+      [{ tsFrom: '2027-01-01', tsTo: '2027-02-01' }, /31 хоногоос/],
+      [{ tsFrom: '2027-02-30', tsTo: '2027-03-01' }, /YYYY-MM-DD/],
+    ];
+    for (const [body, msg] of bads) {
+      const r = await put(owner, body);
+      assert.equal(r.status, 400, JSON.stringify(body));
+      assert.match(r.body.message, msg);
+    }
+    const ok = await put(owner, { tsFrom: '2027-01-31', tsTo: '2027-02-06' });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.tsFrom, '2027-01-31');
+    // Нэгийг нь л солих (нөгөө нь хадгалагдсан хэвээр)
+    assert.equal((await put(owner, { tsTo: '2027-02-05' })).body.tsTo, '2027-02-05');
+    const app = (await h.api('GET', '/api/app/settings')).body;
+    assert.equal(app.tsFrom, '2027-01-31');
+    assert.equal(app.tsTo, '2027-02-05');
+    // Хоёуланг цэвэрлэх = урьдчилсан захиалга хаах
+    const off = await put(owner, { tsFrom: null, tsTo: null });
+    assert.equal(off.status, 200);
+    assert.equal(off.body.tsFrom, null);
+    assert.equal((await h.api('GET', '/api/app/settings')).body.tsTo, null);
+    // Бусад талбар өөрчлөхөд хөндөгдөхгүй
+    assert.equal((await put(plain, { isOpen: true })).status, 200);
+  } finally {
+    await put(owner, { tsFrom: before.tsFrom, tsTo: before.tsTo });
+  }
+});
+
 test('admin works orders like the store; reports and history', async () => {
   const token = await h.admin();
   const c = await h.customer();

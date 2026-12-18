@@ -46,7 +46,7 @@ Postgres-ийн хэрэглэгч, нууц үгийг `.env`-ээс уншин
 |---|---|
 | `POST /auth/send-code` `{phone}` | SMS код (mock: `1234`, live: 6 оронтой). Утас бүрд өдөрт 10 удаа (УБ) |
 | `POST /auth/verify` `{phone, code}` | → `{token, customer, isNew}`; шинэ бол нэрээ `PUT /me`-ээр |
-| `GET /settings` | ажлын цаг, `openNow`, хүргэлтийн төлбөр |
+| `GET /settings` | ажлын цаг, `openNow`, хүргэлтийн төлбөр, Цагаан сарын хүргэх өдрүүд `tsFrom`–`tsTo` (null бол урьдчилсан захиалга авахгүй) |
 | `GET /categories`, `GET /animals` | амьтан бүр хэсгүүдтэйгээ |
 | `GET /products?category=&animal=&q=&featured=true`, `GET /products/:id` | сонголтуудтай |
 | `POST /cart/preview` | сагсны үнэ (нэвтрээгүй ч болно) |
@@ -94,7 +94,7 @@ Postgres-ийн хэрэглэгч, нууц үгийг `.env`-ээс уншин
 | `POST /orders/:id/status`, `/confirm`, `/items/:itemId/weigh` | дэлгүүрийн эрхтэй ижил |
 | `GET /reports/summary?from=&to=` | тоо, орлого, өдрөөр, шилдэг бараа |
 | `GET /reports/history?status=&from=&to=` | дууссан захиалгууд |
-| `GET/PUT /settings` | нээх/хаах: бүх админ; цаг, төлбөр: owner |
+| `GET/PUT /settings` | нээх/хаах: бүх админ; цаг, төлбөр, Цагаан сарын өдрүүд (`tsFrom`, `tsTo`, хоёулаа эсвэл null, ≤31 хоног): owner |
 | `GET/POST/PUT /staff` | зөвхөн owner |
 
 ### `/api/pay`

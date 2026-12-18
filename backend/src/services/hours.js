@@ -21,6 +21,14 @@ const publicSettings = (s, now) => ({
   closeHour: s.closeHour,
   hours: `${String(s.openHour).padStart(2, '0')}:00–${String(s.closeHour).padStart(2, '0')}:00`,
   deliveryFee: s.deliveryFee,
+  // Цагаан сарын хүргэх өдрүүд (YYYY-MM-DD, хоёулаа орно) эсвэл null
+  tsFrom: s.tsFrom || null,
+  tsTo: s.tsTo || null,
 });
 
-module.exports = { getSettings, isOpenNow, publicSettings };
+// Энэ өдөр Цагаан сарын захиалга хүргэх боломжтой эсэх
+const tsDayAllowed = (s, ymd) => Boolean(s.tsFrom && s.tsTo && ymd >= s.tsFrom && ymd <= s.tsTo);
+
+module.exports = {
+  getSettings, isOpenNow, publicSettings, tsDayAllowed,
+};
