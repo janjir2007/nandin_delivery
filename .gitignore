@@ -1,0 +1,17 @@
+reference/
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+.DS_Store
+# Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+# Next.js
+.next/
+out/
