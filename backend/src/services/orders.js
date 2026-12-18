@@ -217,7 +217,9 @@ async function recalc(order, transaction) {
   order.discount = discount;
   order.pointsUsed = pointsUsed;
   order.total = goods - pointsUsed + order.deliveryFee;
-  order.refundAmount = order.paymentStatus === 'paid' ? Math.max(0, order.paidAmount - order.total) : 0;
+  const paid = order.paymentStatus === 'paid';
+  order.refundAmount = paid ? Math.max(0, order.paidAmount - order.total) : 0;
+  order.dueAmount = paid ? Math.max(0, order.total - order.paidAmount) : 0;
 }
 
 // ---------- Төлөв шилжүүлэх ----------
@@ -264,6 +266,12 @@ async function changeStatus(orderId, actor, { status, reason = '' }, { customerI
         order.paymentStatus = 'refunded';
         order.refundAmount = order.paidAmount;
       }
+      order.dueAmount = 0;
+    }
+
+    // QPay захиалгыг төлөгдөхөөс өмнө бэлтгэж эхлэхгүй (бэлэн мөнгө, карт хүргэлтийн үед төлнө)
+    if (status === 'preparing' && order.paymentMethod === 'qpay' && order.paymentStatus !== 'paid') {
+      throw conflict('QPay төлбөр хийгдээгүй байна. Төлөгдсөний дараа бэлтгэж эхэлнэ.');
     }
 
     if (status === 'preparing' && order.type === 'ts' && !order.confirmedAt) order.confirmedAt = clock.now();
@@ -279,6 +287,10 @@ async function changeStatus(orderId, actor, { status, reason = '' }, { customerI
         order.paymentStatus = 'paid';
         order.paidAmount = order.total;
         order.paidAt = clock.now();
+      } else if (order.dueAmount > 0) {
+        // Жинлэсний дараах зөрүүг хүргэлтийн үед авсан
+        order.paidAmount += order.dueAmount;
+        order.dueAmount = 0;
       }
     }
 
@@ -387,9 +399,15 @@ async function reorderItems(order) {
   return { type: order.type, items: ok, skipped };
 }
 
+// Хүргэлтийн үед захиалагчаас авах мөнгө: төлөөгүй бол бүх дүн, төлсөн бол жинлэсний зөрүү
+const toCollect = (order) => {
+  if (['delivered', 'cancelled'].includes(order.status)) return 0;
+  return order.paymentStatus === 'unpaid' ? order.total : order.dueAmount;
+};
+
 const activeWhere = { status: { [Op.notIn]: ['delivered', 'cancelled'] } };
 
 module.exports = {
   preview, createOrder, loadOrder, changeStatus, takeOrder, confirmOrder, weighItem, reorderItems, recalc,
-  orderInclude, orderOrder, activeWhere, priceCart,
+  orderInclude, orderOrder, activeWhere, priceCart, toCollect,
 };

@@ -48,4 +48,5 @@ module.exports = {
   // Урамшууллын код → хувь (demo: NANDIN10)
   PROMO_CODES: { NANDIN10: 10 },
   MOCK_SMS_CODE: '1234',
+  SMS_PER_DAY: 10, // нэг утсанд өдөрт илгээх кодын дээд тоо
 };

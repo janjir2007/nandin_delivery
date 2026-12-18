@@ -1,4 +1,4 @@
-// SMS илгээх адаптер. SMS_MODE=mock бол console-д хэвлэнэ (код үргэлж 1234).
+// SMS илгээх адаптер. SMS_MODE=mock бол console-д хэвлэнэ (код үргэлж 1234), live бол 6 оронтой санамсаргүй код.
 // Жинхэнэ провайдер ирэхэд зөвхөн sendLive-г бичнэ.
 const crypto = require('crypto');
 const { smsMode } = require('../config/env');
@@ -7,7 +7,7 @@ const { ApiError } = require('./errors');
 
 const isMock = () => (process.env.SMS_MODE || smsMode) === 'mock';
 
-const generateCode = () => (isMock() ? MOCK_SMS_CODE : String(crypto.randomInt(0, 10000)).padStart(4, '0'));
+const generateCode = () => (isMock() ? MOCK_SMS_CODE : String(crypto.randomInt(0, 1000000)).padStart(6, '0'));
 
 // eslint-disable-next-line no-unused-vars
 async function sendLive(phone, text) {

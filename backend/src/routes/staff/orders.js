@@ -14,6 +14,7 @@ const { ORDER_STATUSES, ORDER_STATUS_LABELS, ORDER_TYPES } = require('../../conf
 const view = (order, role) => ({
   ...order.toJSON(),
   statusLabel: ORDER_STATUS_LABELS[order.status],
+  toCollect: orders.toCollect(order),
   next: nextStatuses(role, order.status),
 });
 

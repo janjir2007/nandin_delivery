@@ -5,6 +5,12 @@ if (!jwtSecret) {
   process.exit(1);
 }
 
+const problems = require('./config/checks').productionProblems();
+if (problems.length) {
+  console.error(`Сервер асахгүй:\n  ${problems.join('\n  ')}`);
+  process.exit(1);
+}
+
 const sequelize = require('./config/database');
 const app = require('./app');
 
