@@ -136,7 +136,7 @@ function SummaryView({ s }: { s: Summary }) {
     <>
       <div className="big3">
         <div>
-          <span className="mute s">Борлуулалт</span>
+          <span className="mute s">Хүргэсэн борлуулалт</span>
           <b className="n">{money(s.revenue)}</b>
         </div>
         <div>

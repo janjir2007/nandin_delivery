@@ -86,7 +86,7 @@ export function OrdersBoard() {
                 <b className="n">{kpi.orders}</b>өнөөдөр
               </span>
               <span>
-                <b className="n">{money(kpi.revenue)}</b>борлуулалт
+                <b className="n">{money(kpi.revenue)}</b>хүргэсэн борлуулалт
               </span>
               <span>
                 <b className="n">{kpi.delivered}</b>хүргэсэн

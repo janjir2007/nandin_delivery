@@ -9,7 +9,7 @@ import { setToken, takeExpired, useToken } from "@/lib/auth";
 import { useBusy } from "@/lib/hooks";
 import type { Admin } from "@/lib/types";
 
-const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/login") ? next : "/orders");
+const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !next.startsWith("/login") ? next : "/orders");
 
 export function LoginForm() {
   use(browser("Нэвтрэлт браузерт хадгалагдана."));
