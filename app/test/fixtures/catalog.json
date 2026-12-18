@@ -1,0 +1,4090 @@
+{
+ "settings": {
+  "isOpen": true,
+  "openNow": true,
+  "openHour": 10,
+  "closeHour": 21,
+  "hours": "10:00–21:00",
+  "deliveryFee": 5000
+ },
+ "animals": [
+  {
+   "id": 1,
+   "key": "cow",
+   "name": "Үхэр",
+   "sortOrder": 0,
+   "products": [
+    {
+     "id": 18,
+     "name": "Үхрийн гол махан стейк",
+     "cut": "Стейк",
+     "price": 39900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "loin"
+    },
+    {
+     "id": 19,
+     "name": "Үхрийн гуяны цул",
+     "cut": "Гуя",
+     "price": 23900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "loin"
+    },
+    {
+     "id": 21,
+     "name": "Үхрийн машин мах",
+     "cut": "Машин мах",
+     "price": 24900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "mince"
+    },
+    {
+     "id": 22,
+     "name": "Үхрийн хавирга",
+     "cut": "Хавирга",
+     "price": 22900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "ribs"
+    },
+    {
+     "id": 23,
+     "name": "Үхрийн хааны цул",
+     "cut": "Хаа",
+     "price": 21900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "loin"
+    },
+    {
+     "id": 24,
+     "name": "Үхрийн өвчүүний цул",
+     "cut": "Өвчүү",
+     "price": 20900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "loin"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "sheep",
+   "name": "Хонь",
+   "sortOrder": 1,
+   "products": [
+    {
+     "id": 20,
+     "name": "Хонины хавирга, рагу",
+     "cut": "Хавирга",
+     "price": 19900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "ribs"
+    },
+    {
+     "id": 25,
+     "name": "Хонины хааны цул",
+     "cut": "Хаа",
+     "price": 18900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "loin"
+    },
+    {
+     "id": 26,
+     "name": "Хонины нурууны стейк",
+     "cut": "Нуруу",
+     "price": 24900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "pchop"
+    },
+    {
+     "id": 27,
+     "name": "Хонины гуяны чөмөгтэй стейк",
+     "cut": "Гуяны чөмөгтэй стейк",
+     "price": 23900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "steak"
+    },
+    {
+     "id": 28,
+     "name": "Хонины толгой",
+     "cut": "Толгой",
+     "price": 15000,
+     "unit": "kg",
+     "inStock": true,
+     "image": "shead"
+    },
+    {
+     "id": 29,
+     "name": "Хонины сүүл",
+     "cut": "Сүүл",
+     "price": 16900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "tail"
+    },
+    {
+     "id": 30,
+     "name": "Хонины годон",
+     "cut": "Годон",
+     "price": 12900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "godon"
+    },
+    {
+     "id": 31,
+     "name": "Хонины гуяны цул",
+     "cut": "Гуя",
+     "price": 20900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "leg"
+    },
+    {
+     "id": 32,
+     "name": "Хонины өвчүү",
+     "cut": "Өвчүү",
+     "price": 17900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "belly"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "chicken",
+   "name": "Тахиа",
+   "sortOrder": 2,
+   "products": [
+    {
+     "id": 33,
+     "name": "Тахианы цээж",
+     "cut": "Цээж",
+     "price": 17900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "breast"
+    },
+    {
+     "id": 34,
+     "name": "Тахианы нуруугүй гуя",
+     "cut": "Гуя",
+     "price": 15900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "drum"
+    },
+    {
+     "id": 35,
+     "name": "Тахианы мөч",
+     "cut": "Мөч",
+     "price": 14900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "wing"
+    },
+    {
+     "id": 36,
+     "name": "Тахианы гуяны цул",
+     "cut": "Гуяны цул",
+     "price": 18900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "thigh"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "pig",
+   "name": "Гахай",
+   "sortOrder": 3,
+   "products": [
+    {
+     "id": 37,
+     "name": "Гахайн хүзүүний мах",
+     "cut": "Хүзүү",
+     "price": 19900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "pork"
+    },
+    {
+     "id": 38,
+     "name": "Гахайн цоройны мах",
+     "cut": "Цорой",
+     "price": 22900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "pchop"
+    },
+    {
+     "id": 39,
+     "name": "Гахайн хавирга",
+     "cut": "Хавирга",
+     "price": 21900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "pribs"
+    },
+    {
+     "id": 40,
+     "name": "Гахайн гуяны цул",
+     "cut": "Гуя",
+     "price": 17900,
+     "unit": "kg",
+     "inStock": true,
+     "image": "pork"
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "piecesPerKg": null,
+   "id": 1,
+   "code": "z1",
+   "name": "Махан пицца",
+   "subtitle": "Үхрийн мах, салами",
+   "cut": "",
+   "unit": "piece",
+   "price": 32900,
+   "description": "Үхрийн мах, салами, моцарелла, улаан лоолийн соустай. Зузаан давхар махтай, 2–3 хүн иднэ.",
+   "ingredients": "Гурил, үхрийн мах, салами, моцарелла, улаан лооль",
+   "image": "pzm",
+   "active": true,
+   "inStock": true,
+   "featured": true,
+   "sortOrder": 0,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 1,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 1,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 2,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 3,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 4,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 5,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 6,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 7,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 8,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 9,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 10,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 11,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 2,
+   "code": "z2",
+   "name": "Пепперони пицца",
+   "subtitle": "Пепперони, моцарелла",
+   "cut": "",
+   "unit": "piece",
+   "price": 29900,
+   "description": "Шаржигнасан пепперони, сунадаг моцареллатай. Хүүхдүүдийн хамгийн дуртай нь.",
+   "ingredients": "Гурил, пепперони, моцарелла, улаан лооль",
+   "image": "pzp",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 1,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 4,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 12,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 13,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 14,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 15,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 16,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 17,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 18,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 19,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 20,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 21,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 22,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 3,
+   "code": "z3",
+   "name": "Тахиатай пицца",
+   "subtitle": "Тахиа, эрдэнэ шиш",
+   "cut": "",
+   "unit": "piece",
+   "price": 28900,
+   "description": "Шарсан тахианы цээж, эрдэнэ шиш, бяслаг, цөцгийтэй соус.",
+   "ingredients": "Гурил, тахиа, эрдэнэ шиш, бяслаг, цөцгий",
+   "image": "pzc",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 2,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 7,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 23,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 24,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 25,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 26,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 27,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 28,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 29,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 30,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 31,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 32,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 33,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 4,
+   "code": "z4",
+   "name": "Дөрвөн бяслагтай пицца",
+   "subtitle": "Махгүй",
+   "cut": "",
+   "unit": "piece",
+   "price": 30900,
+   "description": "Моцарелла, чеддер, пармезан, цөцгийн бяслаг. Махгүй.",
+   "ingredients": "Гурил, дөрвөн төрлийн бяслаг, цөцгий",
+   "image": "pzb",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 3,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 10,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 34,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 35,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 36,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 37,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 38,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 39,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 40,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 41,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 42,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 43,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 44,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 5,
+   "code": "z5",
+   "name": "Гавай пицца",
+   "subtitle": "Хиам, хан боргоцой",
+   "cut": "",
+   "unit": "piece",
+   "price": 29900,
+   "description": "Амтлаг хан боргоцой, утсан хиам, моцареллатай. Амтлаг, давслаг хослол.",
+   "ingredients": "Гурил, хиам, хан боргоцой, моцарелла",
+   "image": "pzh",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 4,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 13,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 45,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 46,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 47,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 48,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 49,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 50,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 51,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 52,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 53,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 54,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 55,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 6,
+   "code": "z6",
+   "name": "Мөөгтэй пицца",
+   "subtitle": "Мөөг, цөцгийн соус",
+   "cut": "",
+   "unit": "piece",
+   "price": 28900,
+   "description": "Шарсан мөөг, цөцгийн соус, моцарелла, сармистай.",
+   "ingredients": "Гурил, мөөг, цөцгий, моцарелла, сармис",
+   "image": "pzu",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 5,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 16,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 56,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 57,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 58,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 59,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 60,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 61,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 62,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 63,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 64,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 65,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 66,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 7,
+   "code": "z7",
+   "name": "Барбекю тахиатай пицца",
+   "subtitle": "Тахиа, сонгино, BBQ",
+   "cut": "",
+   "unit": "piece",
+   "price": 31900,
+   "description": "Утаат барбекю соус, шарсан тахиа, улаан сонгинотой.",
+   "ingredients": "Гурил, тахиа, сонгино, барбекю соус, моцарелла",
+   "image": "pzq",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 6,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 19,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 67,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 68,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 69,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 70,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 71,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 72,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 73,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 74,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 75,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 76,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 77,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 8,
+   "code": "z8",
+   "name": "Ногоотой пицца",
+   "subtitle": "Махгүй",
+   "cut": "",
+   "unit": "piece",
+   "price": 26900,
+   "description": "Чинжүү, улаан лооль, оливк, мөөгтэй хөнгөн пицца.",
+   "ingredients": "Гурил, чинжүү, улаан лооль, оливк, мөөг, моцарелла",
+   "image": "pzg",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 7,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 22,
+     "title": "Хэмжээ",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 78,
+       "name": "Жижиг",
+       "note": "25 см",
+       "priceDelta": -8000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 79,
+       "name": "Дунд",
+       "note": "30 см",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 80,
+       "name": "Том",
+       "note": "35 см",
+       "priceDelta": 10000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "title": "Зах",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 81,
+       "name": "Энгийн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 82,
+       "name": "Нимгэн зах",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 83,
+       "name": "Бяслагтай зах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 84,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 3000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 85,
+       "name": "Мах",
+       "note": "",
+       "priceDelta": 5000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 86,
+       "name": "Мөөг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 87,
+       "name": "Халапеньо",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 3
+      },
+      {
+       "id": 88,
+       "name": "Оливк",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 9,
+   "code": "c1",
+   "name": "Шарсан тахиа",
+   "subtitle": "Шаржигнуур, ястай",
+   "cut": "",
+   "unit": "piece",
+   "price": 27900,
+   "description": "Гаднаа шаржигнасан, дотроо шүүслэг. Амтлагчтай гурилаар бүрсэн.",
+   "ingredients": "Тахиа, гурил, өндөг, амтлагч, тос",
+   "image": "fchi",
+   "active": true,
+   "inStock": true,
+   "featured": true,
+   "sortOrder": 8,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 25,
+     "title": "Хэдийг авах вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 89,
+       "name": "6 хэсэг",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 90,
+       "name": "9 хэсэг",
+       "note": "",
+       "priceDelta": 12000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 91,
+       "name": "12 хэсэг",
+       "note": "",
+       "priceDelta": 22000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "title": "Амт",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 92,
+       "name": "Энгийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 93,
+       "name": "Халуун ногоотой",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 94,
+       "name": "Зөгийн балтай",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 95,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 96,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 97,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 98,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 10,
+   "code": "c2",
+   "name": "Халуун ногоотой мөч",
+   "subtitle": "Чинжүүтэй соустай",
+   "cut": "",
+   "unit": "piece",
+   "price": 24900,
+   "description": "Чинжүү, зөгийн балтай соусанд хольж шарсан.",
+   "ingredients": "Тахианы мөч, чинжүү, зөгийн бал, шар буурцагны соус",
+   "image": "fwin",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 9,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 28,
+     "title": "Хэдийг авах вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 99,
+       "name": "8 ширхэг",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 100,
+       "name": "12 ширхэг",
+       "note": "",
+       "priceDelta": 11000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 101,
+       "name": "16 ширхэг",
+       "note": "",
+       "priceDelta": 21000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "title": "Хэр халуун?",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 102,
+       "name": "Зөөлөн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 103,
+       "name": "Дунд",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 1
+      },
+      {
+       "id": 104,
+       "name": "Маш халуун",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 105,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 106,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 107,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 108,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 11,
+   "code": "c4",
+   "name": "Тахиатай бургер",
+   "subtitle": "Бяслаг, салаттай",
+   "cut": "",
+   "unit": "piece",
+   "price": 17500,
+   "description": "Шаржигнуур тахианы цээж, бяслаг, шинэ ногоо, зөөлөн талхтай.",
+   "ingredients": "Талх, тахиа, бяслаг, салат, майонез",
+   "image": "burg",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 10,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 31,
+     "title": "Багц",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 109,
+       "name": "Дан",
+       "note": "Бургер",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 110,
+       "name": "Төмстэй",
+       "note": "Жижиг төмс",
+       "priceDelta": 4000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 111,
+       "name": "Сет",
+       "note": "Төмс, ундаа",
+       "priceDelta": 7000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "title": "Амт",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 112,
+       "name": "Энгийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 113,
+       "name": "Халуун ногоотой",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "title": "Нэмэлт",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 114,
+       "name": "Давхар мах",
+       "note": "",
+       "priceDelta": 6000,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 115,
+       "name": "Бяслаг",
+       "note": "",
+       "priceDelta": 2000,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 116,
+       "name": "Өндөг",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 12,
+   "code": "c5",
+   "name": "Тахианы наггетс",
+   "subtitle": "Ясгүй, соустай",
+   "cut": "",
+   "unit": "piece",
+   "price": 15000,
+   "description": "Ясгүй цээж махан наггетс. Хүүхдэд идэхэд эвтэйхэн.",
+   "ingredients": "Тахианы цээж, гурил, өндөг, тос",
+   "image": "nugg",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 11,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 34,
+     "title": "Хэдийг авах вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 117,
+       "name": "10 ширхэг",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 118,
+       "name": "15 ширхэг",
+       "note": "",
+       "priceDelta": 6500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 119,
+       "name": "20 ширхэг",
+       "note": "",
+       "priceDelta": 12000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 120,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 121,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 122,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 123,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 13,
+   "code": "c6",
+   "name": "Тахианы стрипс",
+   "subtitle": "Ясгүй, урт зүсэм",
+   "cut": "",
+   "unit": "piece",
+   "price": 18900,
+   "description": "Цээж махыг уртаар зүсэж, шаржигнуур гурилаар бүрж шарсан.",
+   "ingredients": "Тахианы цээж, гурил, өндөг, амтлагч",
+   "image": "strip",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 12,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 36,
+     "title": "Хэдийг авах вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 124,
+       "name": "5 ширхэг",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 125,
+       "name": "8 ширхэг",
+       "note": "",
+       "priceDelta": 9500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 126,
+       "name": "12 ширхэг",
+       "note": "",
+       "priceDelta": 21000,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "title": "Амт",
+     "type": "single",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 127,
+       "name": "Энгийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 128,
+       "name": "Халуун ногоотой",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 129,
+       "name": "Зөгийн балтай",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 2,
+     "options": [
+      {
+       "id": 130,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 131,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 132,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 133,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 14,
+   "code": "c3",
+   "name": "Бүтэн шарсан тахиа",
+   "subtitle": "1 бүтэн, 3–4 хүн",
+   "cut": "",
+   "unit": "piece",
+   "price": 35900,
+   "description": "Зууханд удаан шарсан бүтэн тахиа, ногоотой.",
+   "ingredients": "Бүтэн тахиа, сармис, амтлагч, ногоо",
+   "image": "roast",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 13,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 39,
+     "title": "Амт",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 134,
+       "name": "Энгийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 135,
+       "name": "Халуун ногоотой",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 136,
+       "name": "Зөгийн балтай",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 137,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 138,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 139,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 140,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 15,
+   "code": "c8",
+   "name": "Гэр бүлийн багц",
+   "subtitle": "12 хэсэг, төмс, ундаа",
+   "cut": "",
+   "unit": "piece",
+   "price": 54900,
+   "description": "12 хэсэг шарсан тахиа, том шарсан төмс, 1.5 л ундаа. 4–5 хүнд хүрэлцэнэ.",
+   "ingredients": "Тахиа, гурил, өндөг, төмс, тос",
+   "image": "bckt",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 14,
+   "categoryId": 1,
+   "animalId": null,
+   "category": {
+    "id": 1,
+    "key": "hot",
+    "name": "Халуун хоол"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 41,
+     "title": "Амт",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 141,
+       "name": "Энгийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 142,
+       "name": "Халуун ногоотой",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 143,
+       "name": "Зөгийн балтай",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "title": "Соус нэмэх",
+     "type": "multi",
+     "sortOrder": 1,
+     "options": [
+      {
+       "id": 144,
+       "name": "Сармистай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 0
+      },
+      {
+       "id": 145,
+       "name": "Барбекю",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 146,
+       "name": "Бяслагтай",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 2
+      },
+      {
+       "id": 147,
+       "name": "Халуун чинжүүтэй",
+       "note": "",
+       "priceDelta": 1500,
+       "isDefault": false,
+       "sortOrder": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": 28.889,
+   "id": 16,
+   "code": "p6",
+   "name": "Үхрийн махтай бууз",
+   "subtitle": "1, 2, 5 кг уут",
+   "cut": "",
+   "unit": "pack",
+   "price": 26000,
+   "description": "Чимхээд шууд хөлдөөсөн үхрийн бууз. Гэрт хөлдүүгээр нь жигнэнэ.",
+   "ingredients": "Үхрийн мах, гурил, сонгино, сармис",
+   "image": "fbuuz",
+   "active": true,
+   "inStock": true,
+   "featured": true,
+   "sortOrder": 15,
+   "categoryId": 2,
+   "animalId": null,
+   "category": {
+    "id": 2,
+    "key": "frozen",
+    "name": "Хөлдөөсөн хоол"
+   },
+   "animal": null,
+   "optionGroups": []
+  },
+  {
+   "piecesPerKg": 80,
+   "id": 17,
+   "code": "p7",
+   "name": "Хонины махтай банш",
+   "subtitle": "1, 2, 5 кг уут",
+   "cut": "",
+   "unit": "pack",
+   "price": 24000,
+   "description": "Жижиг, нимгэн гурилтай банш. Шөл, цайнд хийхэд бэлэн.",
+   "ingredients": "Хонины мах, гурил, сонгино",
+   "image": "fbansh",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 16,
+   "categoryId": 2,
+   "animalId": null,
+   "category": {
+    "id": 2,
+    "key": "frozen",
+    "name": "Хөлдөөсөн хоол"
+   },
+   "animal": null,
+   "optionGroups": []
+  },
+  {
+   "piecesPerKg": null,
+   "id": 18,
+   "code": "p8",
+   "name": "Үхрийн гол махан стейк",
+   "subtitle": "Шарахад",
+   "cut": "Стейк",
+   "unit": "kg",
+   "price": 39900,
+   "description": "Нурууны дотор талын хамгийн зөөлөн, ясгүй мах. Хайруулын тавган дээр хоёр талыг нь хурдан шарна.",
+   "ingredients": "",
+   "image": "loin",
+   "active": true,
+   "inStock": true,
+   "featured": true,
+   "sortOrder": 17,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 43,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 148,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 149,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 150,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 19,
+   "code": "p9",
+   "name": "Үхрийн гуяны цул",
+   "subtitle": "Шөл, хуурганд",
+   "cut": "Гуя",
+   "unit": "kg",
+   "price": 23900,
+   "description": "Гуяны ясгүй цул мах. Хуурга, шөл, цуйванд тохиромжтой.",
+   "ingredients": "",
+   "image": "loin",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 18,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 44,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 151,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 152,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 153,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 20,
+   "code": "p10",
+   "name": "Хонины хавирга, рагу",
+   "subtitle": "Чанах, шөлөнд",
+   "cut": "Хавирга",
+   "unit": "kg",
+   "price": 19900,
+   "description": "Ястай хавирга, рагуд хэрчсэн. Чанах, шөл, рагуд тохирно.",
+   "ingredients": "",
+   "image": "ribs",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 19,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 45,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 154,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 155,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 21,
+   "code": "p11",
+   "name": "Үхрийн машин мах",
+   "subtitle": "Бууз, хуушуур, котлетонд",
+   "cut": "Машин мах",
+   "unit": "kg",
+   "price": 24900,
+   "description": "Машинд татсан үхрийн мах. Бууз, хуушуур, котлетонд шууд хэрэглэнэ.",
+   "ingredients": "",
+   "image": "mince",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 20,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 46,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 156,
+       "name": "Том нүдтэй",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 157,
+       "name": "Жижиг нүдтэй",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 22,
+   "code": "p13",
+   "name": "Үхрийн хавирга",
+   "subtitle": "Шөл, шарахад",
+   "cut": "Хавирга",
+   "unit": "kg",
+   "price": 22900,
+   "description": "Өөх мах нь үелсэн үхрийн хавирга. Удаан чанах, жигнэхэд зөөлөн болно.",
+   "ingredients": "",
+   "image": "ribs",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 21,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 47,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 158,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 159,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 23,
+   "code": "p14",
+   "name": "Үхрийн хааны цул",
+   "subtitle": "Шөл, хуурганд",
+   "cut": "Хаа",
+   "unit": "kg",
+   "price": 21900,
+   "description": "Урд хөлний ясгүй цул мах. Шөл, гуляш зэрэг удаан болгодог хоолонд тохирно.",
+   "ingredients": "",
+   "image": "loin",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 22,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 48,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 160,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 161,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 162,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 24,
+   "code": "p15",
+   "name": "Үхрийн өвчүүний цул",
+   "subtitle": "Чанах, жигнэх",
+   "cut": "Өвчүү",
+   "unit": "kg",
+   "price": 20900,
+   "description": "Өвчүүний ясгүй цул хэсэг. Чанах, жигнэхэд зөөлөн.",
+   "ingredients": "",
+   "image": "loin",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 23,
+   "categoryId": 3,
+   "animalId": 1,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 1,
+    "key": "cow",
+    "name": "Үхэр"
+   },
+   "optionGroups": [
+    {
+     "id": 49,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 163,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 164,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 165,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 25,
+   "code": "s1",
+   "name": "Хонины хааны цул",
+   "subtitle": "Шөл, чанах",
+   "cut": "Хаа",
+   "unit": "kg",
+   "price": 18900,
+   "description": "Урд хөлний ясгүй цул мах. Шөл, хуурганд тохирно.",
+   "ingredients": "",
+   "image": "loin",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 24,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 50,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 166,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 167,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 168,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 26,
+   "code": "s2",
+   "name": "Хонины нурууны стейк",
+   "subtitle": "Шарахад",
+   "cut": "Нуруу",
+   "unit": "kg",
+   "price": 24900,
+   "description": "Нурууны ястай зузаан зүсэм. Хайруулын тавган дээр шарна.",
+   "ingredients": "",
+   "image": "pchop",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 25,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 51,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 169,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 170,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 171,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 27,
+   "code": "s5",
+   "name": "Хонины гуяны чөмөгтэй стейк",
+   "subtitle": "Шарах, жигнэх",
+   "cut": "Гуяны чөмөгтэй стейк",
+   "unit": "kg",
+   "price": 23900,
+   "description": "Гуяыг чөмөгтэй нь зузаан зүсэв. Зууханд шарахад шүүслэг.",
+   "ingredients": "",
+   "image": "steak",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 26,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 52,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 172,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 173,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 174,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 28,
+   "code": "s6",
+   "name": "Хонины толгой",
+   "subtitle": "Чанах",
+   "cut": "Толгой",
+   "unit": "kg",
+   "price": 15000,
+   "description": "Цэвэрлэж, үсийг нь хуйхалсан толгой. Чанаж иднэ.",
+   "ingredients": "",
+   "image": "shead",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 27,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 53,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 175,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 176,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 177,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 29,
+   "code": "s7",
+   "name": "Хонины сүүл",
+   "subtitle": "Чанах",
+   "cut": "Сүүл",
+   "unit": "kg",
+   "price": 16900,
+   "description": "Шар өөхтэй сүүл. Чанаж, өөхийг нь бууз, банштай хольж болно.",
+   "ingredients": "",
+   "image": "tail",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 28,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 54,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 178,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 179,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 180,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 30,
+   "code": "s8",
+   "name": "Хонины годон",
+   "subtitle": "Чанах",
+   "cut": "Годон",
+   "unit": "kg",
+   "price": 12900,
+   "description": "Цэвэрлэсэн годон. Чанаж иднэ.",
+   "ingredients": "",
+   "image": "godon",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 29,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 55,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 181,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 182,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 183,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 31,
+   "code": "s3",
+   "name": "Хонины гуяны цул",
+   "subtitle": "Жигнэх, шарах",
+   "cut": "Гуя",
+   "unit": "kg",
+   "price": 20900,
+   "description": "Гуяны ясгүй цул мах. Зууханд шарах, хуурахад тохиромжтой.",
+   "ingredients": "",
+   "image": "leg",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 30,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 56,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 184,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 185,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 186,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 32,
+   "code": "s4",
+   "name": "Хонины өвчүү",
+   "subtitle": "Чанах",
+   "cut": "Өвчүү",
+   "unit": "kg",
+   "price": 17900,
+   "description": "Өөх, мах ээлжилсэн хэсэг. Давстай усанд чанаад халуунаар нь иднэ.",
+   "ingredients": "",
+   "image": "belly",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 31,
+   "categoryId": 3,
+   "animalId": 2,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 2,
+    "key": "sheep",
+    "name": "Хонь"
+   },
+   "optionGroups": [
+    {
+     "id": 57,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 187,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 188,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 189,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 33,
+   "code": "t1",
+   "name": "Тахианы цээж",
+   "subtitle": "Шарах, салатанд",
+   "cut": "Цээж",
+   "unit": "kg",
+   "price": 17900,
+   "description": "Ясгүй, арьсгүй цээж мах. Уураг ихтэй, салат, хуурганд тохирно.",
+   "ingredients": "",
+   "image": "breast",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 32,
+   "categoryId": 3,
+   "animalId": 3,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 3,
+    "key": "chicken",
+    "name": "Тахиа"
+   },
+   "optionGroups": [
+    {
+     "id": 58,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 190,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 191,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 192,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 34,
+   "code": "t2",
+   "name": "Тахианы нуруугүй гуя",
+   "subtitle": "Шарах, жигнэх",
+   "cut": "Гуя",
+   "unit": "kg",
+   "price": 15900,
+   "description": "Нурууны ясгүй, шүүслэг гуя. Зууханд шарах, шөл чанахад тохиромжтой.",
+   "ingredients": "",
+   "image": "drum",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 33,
+   "categoryId": 3,
+   "animalId": 3,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 3,
+    "key": "chicken",
+    "name": "Тахиа"
+   },
+   "optionGroups": [
+    {
+     "id": 59,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 193,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 194,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 35,
+   "code": "t3",
+   "name": "Тахианы мөч",
+   "subtitle": "Шарах",
+   "cut": "Мөч",
+   "unit": "kg",
+   "price": 14900,
+   "description": "Шарахад арьс нь шаржигнадаг мөч. Зөгийн бал, чинжүүтэй соустай сайхан.",
+   "ingredients": "",
+   "image": "wing",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 34,
+   "categoryId": 3,
+   "animalId": 3,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 3,
+    "key": "chicken",
+    "name": "Тахиа"
+   },
+   "optionGroups": [
+    {
+     "id": 60,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 195,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 196,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 36,
+   "code": "t4",
+   "name": "Тахианы гуяны цул",
+   "subtitle": "Шарах, хуурганд",
+   "cut": "Гуяны цул",
+   "unit": "kg",
+   "price": 18900,
+   "description": "Ясгүй гуяны мах. Цээж махнаас шүүслэг, хуурга, шарсан хоолонд тохирно.",
+   "ingredients": "",
+   "image": "thigh",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 35,
+   "categoryId": 3,
+   "animalId": 3,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 3,
+    "key": "chicken",
+    "name": "Тахиа"
+   },
+   "optionGroups": [
+    {
+     "id": 61,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 197,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 198,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 199,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 37,
+   "code": "g1",
+   "name": "Гахайн хүзүүний мах",
+   "subtitle": "Шорлог, шарах",
+   "cut": "Хүзүү",
+   "unit": "kg",
+   "price": 19900,
+   "description": "Хүзүүний мах, өөх нь жигд тархсан. Шорлогонд хамгийн шүүслэг нь.",
+   "ingredients": "",
+   "image": "pork",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 36,
+   "categoryId": 3,
+   "animalId": 4,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 4,
+    "key": "pig",
+    "name": "Гахай"
+   },
+   "optionGroups": [
+    {
+     "id": 62,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 200,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 201,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 202,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 38,
+   "code": "g2",
+   "name": "Гахайн цоройны мах",
+   "subtitle": "Шарах, хуурганд",
+   "cut": "Цорой",
+   "unit": "kg",
+   "price": 22900,
+   "description": "Нурууны дагуух зөөлөн цорой мах. Шарах, хуурахад тохиромжтой.",
+   "ingredients": "",
+   "image": "pchop",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 37,
+   "categoryId": 3,
+   "animalId": 4,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 4,
+    "key": "pig",
+    "name": "Гахай"
+   },
+   "optionGroups": [
+    {
+     "id": 63,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 203,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 204,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 205,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 39,
+   "code": "g3",
+   "name": "Гахайн хавирга",
+   "subtitle": "Шарах, жигнэх",
+   "cut": "Хавирга",
+   "unit": "kg",
+   "price": 21900,
+   "description": "Ястай хавирга. Удаан жигнээд соустай шарахад яснаасаа амархан салдаг.",
+   "ingredients": "",
+   "image": "pribs",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 38,
+   "categoryId": 3,
+   "animalId": 4,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 4,
+    "key": "pig",
+    "name": "Гахай"
+   },
+   "optionGroups": [
+    {
+     "id": 64,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 206,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 207,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 40,
+   "code": "g5",
+   "name": "Гахайн гуяны цул",
+   "subtitle": "Шарах, жигнэх",
+   "cut": "Гуя",
+   "unit": "kg",
+   "price": 17900,
+   "description": "Өөх багатай цул мах. Хуурга, жигнэмэгт тохирно.",
+   "ingredients": "",
+   "image": "pork",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 39,
+   "categoryId": 3,
+   "animalId": 4,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": {
+    "id": 4,
+    "key": "pig",
+    "name": "Гахай"
+   },
+   "optionGroups": [
+    {
+     "id": 65,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 208,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 209,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 210,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 41,
+   "code": "p12",
+   "name": "Адууны мах",
+   "subtitle": "Чанах, борцлох",
+   "cut": "Адуу",
+   "unit": "kg",
+   "price": 18900,
+   "description": "Ясгүй адууны мах, шар өөхтэй. Чанах, борцлох, хуурахад тохирно.",
+   "ingredients": "",
+   "image": "horse",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 40,
+   "categoryId": 3,
+   "animalId": null,
+   "category": {
+    "id": 3,
+    "key": "raw",
+    "name": "Шинэ мах"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 66,
+     "title": "Яаж бэлдэх вэ?",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 211,
+       "name": "Бүхлээр",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 212,
+       "name": "Хэрчсэн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      },
+      {
+       "id": 213,
+       "name": "Татсан",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 42,
+   "code": "uuts0",
+   "name": "Хонины ууц, жижиг",
+   "subtitle": "8–10 кг, 5–8 хүн",
+   "cut": "",
+   "unit": "piece",
+   "price": 350000,
+   "description": "Өвлийн тарган хонины бүтэн ууц. Сүүлтэй нь цэвэрлэж, баярын ширээнд тавихад бэлэн болгоно.",
+   "ingredients": "",
+   "image": "uuts",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 100,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 67,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 214,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 215,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 50000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 43,
+   "code": "uuts1",
+   "name": "Хонины ууц, дунд",
+   "subtitle": "11–13 кг, 8–12 хүн",
+   "cut": "",
+   "unit": "piece",
+   "price": 480000,
+   "description": "Өвлийн тарган хонины бүтэн ууц. Сүүлтэй нь цэвэрлэж, баярын ширээнд тавихад бэлэн болгоно.",
+   "ingredients": "",
+   "image": "uuts",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 101,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 68,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 216,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 217,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 50000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 44,
+   "code": "uuts2",
+   "name": "Хонины ууц, том",
+   "subtitle": "14–17 кг, 12-оос олон хүн",
+   "cut": "",
+   "unit": "piece",
+   "price": 650000,
+   "description": "Өвлийн тарган хонины бүтэн ууц. Сүүлтэй нь цэвэрлэж, баярын ширээнд тавихад бэлэн болгоно.",
+   "ingredients": "",
+   "image": "uuts",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 102,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 69,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 218,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 219,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 50000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 45,
+   "code": "uvch0",
+   "name": "Үхрийн өвчүү, жижиг",
+   "subtitle": "15–18 кг",
+   "cut": "",
+   "unit": "piece",
+   "price": 380000,
+   "description": "Үхрийн бүтэн өвчүү, хавирганы хэсэгтэй. Өөх мах нь тэнцүү тул чанахад зөөлөн, шөл нь амттай.",
+   "ingredients": "",
+   "image": "uvch",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 103,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 70,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 220,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 221,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 60000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 46,
+   "code": "uvch1",
+   "name": "Үхрийн өвчүү, дунд",
+   "subtitle": "19–22 кг",
+   "cut": "",
+   "unit": "piece",
+   "price": 460000,
+   "description": "Үхрийн бүтэн өвчүү, хавирганы хэсэгтэй. Өөх мах нь тэнцүү тул чанахад зөөлөн, шөл нь амттай.",
+   "ingredients": "",
+   "image": "uvch",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 104,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 71,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 222,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 223,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 60000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": null,
+   "id": 47,
+   "code": "uvch2",
+   "name": "Үхрийн өвчүү, том",
+   "subtitle": "23–27 кг",
+   "cut": "",
+   "unit": "piece",
+   "price": 560000,
+   "description": "Үхрийн бүтэн өвчүү, хавирганы хэсэгтэй. Өөх мах нь тэнцүү тул чанахад зөөлөн, шөл нь амттай.",
+   "ingredients": "",
+   "image": "uvch",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 105,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 72,
+     "title": "Бэлтгэл",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 224,
+       "name": "Түүхий",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 225,
+       "name": "Чанасан",
+       "note": "",
+       "priceDelta": 60000,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": 28.889,
+   "id": 48,
+   "code": "buuz0",
+   "name": "Бууз",
+   "subtitle": "Гараар чимхсэн",
+   "cut": "",
+   "unit": "pack",
+   "price": 26000,
+   "description": "Гараар чимхсэн баярын бууз. Чимхээд шууд хөлдөөдөг тул жигнэхэд шүүс нь гоождоггүй.",
+   "ingredients": "Мах, гурил, сонгино, сармис, давс",
+   "image": "fbuuz",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 106,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 73,
+     "title": "Мах",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 226,
+       "name": "Үхрийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 227,
+       "name": "Хонины",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "piecesPerKg": 80,
+   "id": 49,
+   "code": "bansh0",
+   "name": "Банш",
+   "subtitle": "Нимгэн гурилтай",
+   "cut": "",
+   "unit": "pack",
+   "price": 24000,
+   "description": "Жижиг, нимгэн гурилтай банш. Банштай цай, шөлөнд тохирно.",
+   "ingredients": "Мах, гурил, сонгино, давс",
+   "image": "fbansh",
+   "active": true,
+   "inStock": true,
+   "featured": false,
+   "sortOrder": 107,
+   "categoryId": 4,
+   "animalId": null,
+   "category": {
+    "id": 4,
+    "key": "ts",
+    "name": "Цагаан сар"
+   },
+   "animal": null,
+   "optionGroups": [
+    {
+     "id": 74,
+     "title": "Мах",
+     "type": "single",
+     "sortOrder": 0,
+     "options": [
+      {
+       "id": 228,
+       "name": "Үхрийн",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": true,
+       "sortOrder": 0
+      },
+      {
+       "id": 229,
+       "name": "Хонины",
+       "note": "",
+       "priceDelta": 0,
+       "isDefault": false,
+       "sortOrder": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

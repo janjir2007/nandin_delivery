@@ -127,6 +127,8 @@ function priceLine(product, input = {}, { weighedKg = null } = {}) {
     options,
     unitPrice,
     discountPct,
+    // Хөнгөлөлтгүй дүн: апп "хуучин үнэ"-г зурж харуулна (өөрөө тооцохгүй)
+    fullTotal: lineTotal(unitPrice, billedQty),
     total: lineTotal(unitPrice, billedQty, discountPct),
   };
 }
