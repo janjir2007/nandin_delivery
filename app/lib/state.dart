@@ -340,8 +340,8 @@ class CartState extends ChangeNotifier {
   String payment = 'qpay';
   int? addressId;
 
-  /// 0: аль болох хурдан, 1–2: цагийн завсар ([deliverySlots])
-  int slot = 0;
+  /// Хүргэх цаг. Анхдагч утгагүй: захиалагч заавал сонгоно (demo noT).
+  DeliverySlot? slot;
 
   /// Цагаан сар: хүргэх өдөр (yyyy-MM-dd)
   String? tsDay;
@@ -553,9 +553,19 @@ class CartState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setSlot(int i) {
-    slot = i;
+  void setSlot(DeliverySlot s) {
+    slot = s;
     notifyListeners();
+  }
+
+  /// Сонгосон цаг одоо ч хүчинтэй бол түүнийг, үгүй бол null (дахин сонгуулна):
+  /// "Аль болох хурдан" дэлгүүр хаагдсан бол, товлосон цаг серверийн жагсаалтаас гарсан (өнгөрсөн) бол хүчингүй.
+  DeliverySlot? get validSlot {
+    final s = slot;
+    if (s == null) return null;
+    final settings = app.settings;
+    if (s.asap) return settings.openNow ? s : null;
+    return settings.slotDays.any((d) => d.date == s.date && d.times.contains(s.time)) ? s : null;
   }
 
   /// Сонгосон өдөр админы шинэ мужаас гадуур болсон бол дахин сонгуулна
@@ -569,16 +579,19 @@ class CartState extends ChangeNotifier {
   }
 
   /// Захиалга үүсгэнэ. Сагс, урамшуулал, оноог цэвэрлэнэ.
-  Future<Order> place(String type, {required List<String> slots}) async {
+  Future<Order> place(String type) async {
     final b = bag(type);
     final a = address;
     if (a == null) throw const ApiException('Хаягаа сонгоно уу.');
+    final when = validSlot;
+    if (type != 'ts' && when == null) throw const ApiException('Хүргэх цагаа сонгоно уу.');
     final body = {
       ..._body(type),
       'addressId': a.id,
       'paymentMethod': payment,
       if (type == 'ts') 'deliveryDate': tsDay,
-      if (type != 'ts' && slot > 0 && slot < slots.length) 'timeSlot': slots[slot],
+      if (type != 'ts' && when!.asap) 'asap': true,
+      if (type != 'ts' && !when!.asap) ...{'deliveryDate': when.date, 'timeSlot': when.time},
       if (note.trim().isNotEmpty) 'note': note.trim(),
     };
     final order = Order.fromJson(await app.api.post('/orders', body));
@@ -589,7 +602,7 @@ class CartState extends ChangeNotifier {
     usePoints = false;
     note = '';
     if (type == 'ts') tsDay = null;
-    slot = 0;
+    if (type != 'ts') slot = null;
     notifyListeners();
     unawaited(app.refreshMe());
     unawaited(app.refreshActive());
@@ -641,21 +654,25 @@ class CartState extends ChangeNotifier {
   }
 }
 
-/// Хүргэх цагийн сонголт: [Аль болох хурдан, одоогоос 2 цагийн дараах 2 завсар].
-/// Хаах цагаас хэтэрвэл маргаашийн нээх цагаас (demo slot()).
-List<String> deliverySlots(ShopSettings s, DateTime now) {
-  String slotAt(int k) {
-    var h = (now.hour + 2 > s.openHour ? now.hour + 2 : s.openHour) + k;
-    var day = '';
-    if (h + 1 > s.closeHour) {
-      day = 'Маргааш ';
-      h = s.openHour + k;
-    }
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '$day${two(h)}:00–${two(h + 1)}:00';
-  }
+/// Сагсанд сонгосон хүргэх цаг: "Аль болох хурдан" ([date] null) эсвэл өдөр + 1 цагийн завсар
+class DeliverySlot {
+  final String? date; // yyyy-MM-dd
+  final String time; // "18:00–19:00"
+  final String day; // Өнөөдөр | Маргааш
 
-  return [asapLabel, slotAt(0), slotAt(1)];
+  const DeliverySlot.asap() : date = null, time = '', day = '';
+  const DeliverySlot(this.date, this.time, this.day);
+
+  bool get asap => date == null;
+
+  /// Сагсанд: "Аль болох хурдан", "Өнөөдөр 18:00–19:00"
+  String get label => asap ? asapLabel : '$day $time';
+
+  @override
+  bool operator ==(Object other) => other is DeliverySlot && other.date == date && other.time == time;
+
+  @override
+  int get hashCode => Object.hash(date, time);
 }
 
 /// Цагаан сарын хүргэх өдрүүд: тохиргооны tsFrom–tsTo (админ тохируулна) дотроос маргаашаас хойших нь.
@@ -666,10 +683,10 @@ List<String> tsDays(ShopSettings s, DateTime now) {
   if (from == null || to == null) return const [];
   final tomorrow = DateTime(now.year, now.month, now.day + 1);
   final days = <String>[];
-  // Сервер 31 хоногоос урт мужийг зөвшөөрөхгүй; энд ч хязгаарлана
+  // Сервер 90 хоногоос урт мужийг зөвшөөрөхгүй; энд ч хязгаарлана
   for (
     var d = from.isBefore(tomorrow) ? tomorrow : DateTime(from.year, from.month, from.day);
-    !d.isAfter(to) && days.length < 31;
+    !d.isAfter(to) && days.length < 90;
     d = DateTime(d.year, d.month, d.day + 1)
   ) {
     days.add(isoDate(d));

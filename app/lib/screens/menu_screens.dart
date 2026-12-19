@@ -291,8 +291,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ),
               ],
             ),
-            Positioned(left: 16, top: MediaQuery.paddingOf(context).top + 2, child: const BackCircle()),
             Positioned(left: 16, right: 16, bottom: MediaQuery.paddingOf(context).bottom + 16, child: const CartPill()),
+            // Буцах товч агуулгын дээр тогтмол (demo fixBack)
+            const FixedBack(),
           ],
         ),
       ),

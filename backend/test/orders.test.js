@@ -111,17 +111,12 @@ test('create order validation', async () => {
     [{ items: [{ productId: z2.id }], paymentMethod: 'bitcoin' }, 400, /Төлбөр/],
     [{ items: [{ productId: z2.id }], addressId: other.addressId }, 400, /Хаяг олдсонгүй/],
     [{ items: [{ productId: uuts.id }] }, 400, /Цагаан сарын урьдчилсан/],
-    [{ items: [{ productId: z2.id }], timeSlot: '25:00–26:00' }, 400, /цаг буруу/],
-    [{ items: [{ productId: z2.id }], timeSlot: '08:00–09:00' }, 400, /цаг буруу/],
   ];
   for (const [body, status, msg] of cases) {
     const res = await h.api('POST', '/api/app/orders', { token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', ...body } });
     assert.equal(res.status, status, JSON.stringify(body));
     assert.match(res.body.message, msg);
   }
-  const slot = await h.order(c, { items: [{ productId: z2.id }], timeSlot: '18:00–19:00' });
-  assert.equal(slot.asap, false);
-  assert.equal(slot.timeSlot, '18:00–19:00');
 
   const noName = await h.customer({ name: '' });
   const r = await h.api('POST', '/api/app/orders', { token: noName.token, body: { addressId: noName.addressId, paymentMethod: 'cash', items: [{ productId: z2.id }] } });
@@ -129,17 +124,88 @@ test('create order validation', async () => {
   assert.match(r.body.message, /нэр/);
 });
 
-test('no normal orders outside opening hours or when closed; Tsagaan Sar pre-orders still allowed', async () => {
+test('delivery time: required, slot validated (format, opening hours, today-later or tomorrow), stored on the order', async () => {
+  const c = await h.customer();
+  const z2 = await h.product('z2');
+  const today = h.realToday;
+  const post = (when) => h.api('POST', '/api/app/orders', {
+    token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', items: [{ productId: z2.id }], ...when },
+  });
+  const bads = [
+    [{}, /Хүргэх цагаа сонгоно уу/],
+    [{ asap: false }, /Хүргэх цагаа сонгоно уу/],
+    [{ timeSlot: '18:00–19:00' }, /Хүргэх цагаа сонгоно уу/],
+    [{ deliveryDate: today }, /Хүргэх цагаа сонгоно уу/],
+    [{ deliveryDate: today, timeSlot: '25:00–26:00' }, /цаг буруу/],
+    [{ deliveryDate: today, timeSlot: '08:00–09:00' }, /цаг буруу.*10:00–21:00/],
+    [{ deliveryDate: today, timeSlot: '21:00–22:00' }, /цаг буруу/],
+    [{ deliveryDate: today, timeSlot: '18:00–20:00' }, /цаг буруу/],
+    [{ deliveryDate: today, timeSlot: 'Маргааш 18:00–19:00' }, /цаг буруу/],
+    [{ deliveryDate: today, timeSlot: '12:00–13:00' }, /өнгөрсөн/], // одоо 12:00
+    [{ deliveryDate: h.dates.addDays(today, 2), timeSlot: '18:00–19:00' }, /өнөөдөр эсвэл маргаашаас/],
+    [{ deliveryDate: h.dates.addDays(today, -1), timeSlot: '18:00–19:00' }, /өнөөдөр эсвэл маргаашаас/],
+  ];
+  for (const [when, msg] of bads) {
+    const r = await post(when);
+    assert.equal(r.status, 400, JSON.stringify(when));
+    assert.match(r.body.message, msg, JSON.stringify(when));
+  }
+
+  const asap = await h.order(c, { items: [{ productId: z2.id }], asap: true });
+  assert.equal(asap.asap, true);
+  assert.equal(asap.timeSlot, '');
+  assert.equal(asap.deliveryDate, null);
+
+  const later = await h.order(c, { items: [{ productId: z2.id }], asap: false, deliveryDate: today, timeSlot: '13:00–14:00' });
+  assert.equal(later.asap, false);
+  assert.equal(later.deliveryDate, today);
+  assert.equal(later.timeSlot, '13:00–14:00');
+  assert.equal(later.type, 'normal');
+
+  const next = await h.order(c, { items: [{ productId: z2.id }], asap: false, deliveryDate: tomorrow(), timeSlot: '10:00–11:00' });
+  assert.equal(next.deliveryDate, tomorrow());
+
+  // Дэлгүүр болон хүргэлтийн ажилтан цагийг харна
+  const store = await h.api('GET', `/api/staff/orders/${later.id}`, { token: await h.staff('D-01') });
+  assert.equal(store.body.timeSlot, '13:00–14:00');
+  assert.equal(store.body.deliveryDate, today);
+  const admin = await h.api('GET', `/api/admin/orders/${next.id}`, { token: await h.admin() });
+  assert.equal(admin.body.timeSlot, '10:00–11:00');
+});
+
+test('ASAP only while open; scheduled slots outside hours or when closed; Tsagaan Sar pre-orders still allowed', async () => {
   const c = await h.customer();
   const z2 = await h.product('z2');
   const buuz = await h.product('buuz0');
+  const post = (when) => h.api('POST', '/api/app/orders', {
+    token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', items: [{ productId: z2.id }], ...when },
+  });
+  const slots = async () => (await h.api('GET', '/api/app/settings')).body.slotDays;
   try {
     for (const time of ['09:59', '21:00', '23:30']) {
       h.at(time);
-      const res = await h.api('POST', '/api/app/orders', { token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', items: [{ productId: z2.id }] } });
+      const res = await post({ asap: true });
       assert.equal(res.status, 409, time);
       assert.match(res.body.message, /10:00–21:00/);
+      assert.match(res.body.message, /цагаа сонгоно уу/);
     }
+    // Нээхээс өмнө өнөөдрийн цагийг товлоно
+    h.at('09:59');
+    assert.equal((await slots())[0].times[0], '10:00–11:00');
+    assert.equal((await post({ deliveryDate: h.realToday, timeSlot: '10:00–11:00' })).status, 201);
+    // Хаасны дараа: өнөөдөр цаг үлдээгүй, маргааш болно
+    h.at('21:00');
+    const late = await slots();
+    assert.deepEqual(late[0].times, []);
+    assert.equal(late[1].times.length, 11);
+    assert.match((await post({ deliveryDate: h.realToday, timeSlot: '20:00–21:00' })).body.message, /өнгөрсөн/);
+    assert.equal((await post({ deliveryDate: tomorrow(), timeSlot: '10:00–11:00' })).status, 201);
+    // 14:30 үед 14:00–15:00 өнгөрсөн, 15:00–16:00 болно
+    h.at('14:30');
+    assert.equal((await slots())[0].times[0], '15:00–16:00');
+    assert.match((await post({ deliveryDate: h.realToday, timeSlot: '14:00–15:00' })).body.message, /өнгөрсөн/);
+    assert.equal((await post({ deliveryDate: h.realToday, timeSlot: '15:00–16:00' })).status, 201);
+
     h.at('10:00');
     await h.order(c, { items: [{ productId: z2.id }] });
     h.at('23:30');
@@ -148,10 +214,11 @@ test('no normal orders outside opening hours or when closed; Tsagaan Sar pre-ord
     assert.equal(ts.deliveryDate, tomorrow());
     assert.equal(ts.items[0].discountPct, 3);
 
+    // Захиалга авахаа түр зогсоосон: "Аль болох хурдан" үгүй, цаг товлосон болно
     h.at('12:00');
     await h.db.Setting.update({ isOpen: false }, { where: { id: 1 } });
-    const closed = await h.api('POST', '/api/app/orders', { token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', items: [{ productId: z2.id }] } });
-    assert.equal(closed.status, 409);
+    assert.equal((await post({ asap: true })).status, 409);
+    assert.equal((await post({ deliveryDate: h.realToday, timeSlot: '15:00–16:00' })).status, 201);
   } finally {
     h.at('12:00');
     await h.db.Setting.update({ isOpen: true }, { where: { id: 1 } });

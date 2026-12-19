@@ -9,7 +9,9 @@ const {
 const pricing = require('./pricing');
 const { assertTransition } = require('./orderStatus');
 const { productInclude, sellable } = require('./catalog');
-const { getSettings, isOpenNow, tsDayAllowed } = require('./hours');
+const {
+  getSettings, isOpenNow, tsDayAllowed, deliverySlots,
+} = require('./hours');
 const { clock, today } = require('./dates');
 const { validate } = require('./validate');
 const { bad, conflict, notFound } = require('./errors');
@@ -86,7 +88,8 @@ async function preview(body, customer) {
 
 // ---------- Захиалга үүсгэх ----------
 
-const SLOT = /^(Маргааш )?(\d{2}):00–(\d{2}):00$/;
+const SLOT = /^(\d{2}):00–(\d{2}):00$/;
+const hhmm = (n) => `${String(n).padStart(2, '0')}:00`;
 
 function checkWhen(type, data, settings) {
   if (type === 'ts') {
@@ -98,18 +101,26 @@ function checkWhen(type, data, settings) {
     }
     return { deliveryDate: data.deliveryDate, asap: false, timeSlot: '' };
   }
-  if (!isOpenNow(settings, clock.now())) {
-    const h = (n) => `${String(n).padStart(2, '0')}:00`;
-    throw conflict(`Одоо захиалга авахгүй байна. Ажлын цаг ${h(settings.openHour)}–${h(settings.closeHour)}.`);
+  const now = clock.now();
+  const hours = `${hhmm(settings.openHour)}–${hhmm(settings.closeHour)}`;
+  // Аль болох хурдан: зөвхөн одоо нээлттэй үед
+  if (data.asap === true) {
+    if (!isOpenNow(settings, now)) {
+      throw conflict(`Одоо дэлгүүр хаалттай байна (ажлын цаг ${hours}). Хүргэх цагаа сонгоно уу.`);
+    }
+    return { deliveryDate: null, asap: true, timeSlot: '' };
   }
-  if (!data.timeSlot) return { deliveryDate: null, asap: true, timeSlot: '' };
+  // Цаг товлосон: өнөөдрийн дараагийн цагууд эсвэл маргааш, ажлын цагт, 1 цагийн завсар
+  if (!data.timeSlot || !data.deliveryDate) throw bad('Хүргэх цагаа сонгоно уу.');
   const m = SLOT.exec(data.timeSlot);
-  const from = m && Number(m[2]);
-  const to = m && Number(m[3]);
-  if (!m || to !== from + 1 || from < settings.openHour || to > settings.closeHour) {
-    throw bad('Хүргэх цаг буруу байна.');
+  const from = m && Number(m[1]);
+  if (!m || Number(m[2]) !== from + 1 || from < settings.openHour || from + 1 > settings.closeHour) {
+    throw bad(`Хүргэх цаг буруу байна. Ажлын цаг ${hours} доторх 1 цагийн завсар сонгоно уу.`);
   }
-  return { deliveryDate: null, asap: false, timeSlot: data.timeSlot };
+  const day = deliverySlots(settings, now).find((d) => d.date === data.deliveryDate);
+  if (!day) throw bad('Хүргэх цагийг өнөөдөр эсвэл маргаашаас сонгоно уу.');
+  if (!day.times.includes(data.timeSlot)) throw bad('Энэ цаг өнгөрсөн байна. Өөр цаг сонгоно уу.');
+  return { deliveryDate: data.deliveryDate, asap: false, timeSlot: data.timeSlot };
 }
 
 async function nextNumber(transaction) {
@@ -122,6 +133,7 @@ async function createOrder(customerId, body) {
     addressId: { label: 'Хаяг', type: 'int', required: true },
     paymentMethod: { label: 'Төлбөрийн хэлбэр', enum: PAYMENT_METHODS, required: true },
     deliveryDate: { label: 'Хүргэх өдөр', type: 'date' },
+    asap: { label: 'Аль болох хурдан', type: 'bool' },
     timeSlot: { label: 'Хүргэх цаг', max: 40 },
     note: { label: 'Тэмдэглэл', max: 500 },
     promoCode: { label: 'Урамшууллын код', max: 40 },

@@ -31,7 +31,7 @@ String orderTitle(Order o) => o.isTs && o.confirmed && o.status == 'new' ? 'За
 /// Хүргэх хугацаа: Цагаан сар → өдөр, сонгосон цаг → цаг, хурдан → ~минут
 String etaText(Order o) {
   if (o.isTs && o.deliveryDate != null) return tsDayLabel(o.deliveryDate!).split(', ').first;
-  if (o.timeSlot.isNotEmpty) return o.timeSlot;
+  if (o.timeSlot.isNotEmpty) return '${slotDay(o.deliveryDate, DateTime.now())} ${o.timeSlot}'.trim();
   final i = statusIndex(o.status);
   return i >= 0 && i < 4 ? '~${const [45, 35, 25, 15][i]} мин' : '';
 }
@@ -330,7 +330,12 @@ class _TrackScreenState extends State<TrackScreen> {
         backgroundColor: C.bg,
         body: Column(
           children: [
-            Expanded(child: o.cancelled ? _cancelled(o) : _live(o)),
+            Expanded(
+              child: o.cancelled
+                  ? _cancelled(o)
+                  // Буцах товч газрын зураг, агуулгын дээр тогтмол (demo fixBack)
+                  : Stack(fit: StackFit.expand, children: [_live(o), const FixedBack()]),
+            ),
             Foot(
               child: o.finished
                   ? Row(
@@ -412,7 +417,6 @@ class _TrackScreenState extends State<TrackScreen> {
               padding: EdgeInsets.only(top: top),
               child: DeliveryMap(progress: const [0.0, 0.0, 0.0, .6, 1.0][idx.clamp(0, 4)], moving: o.status == 'on_the_way', idle: idx < 3),
             ),
-            Positioned(left: 16, top: top + 2, child: const BackCircle()),
           ],
         ),
         Transform.translate(
@@ -434,7 +438,10 @@ class _TrackScreenState extends State<TrackScreen> {
                   const Text('Энэ өдөр хүргэнэ', style: mute),
                 ] else if (o.timeSlot.isNotEmpty) ...[
                   Text(o.timeSlot, style: heading(32)),
-                  const Text('Сонгосон цагтаа хүргэнэ', style: mute),
+                  Text(
+                    o.deliveryDate == null ? 'Сонгосон цагтаа хүргэнэ' : '${slotDay(o.deliveryDate, DateTime.now())}, сонгосон цагтаа хүргэнэ',
+                    style: mute,
+                  ),
                 ] else
                   Semantics(
                     label: '${const [45, 35, 25, 15][idx.clamp(0, 3)]} минутын дараа',

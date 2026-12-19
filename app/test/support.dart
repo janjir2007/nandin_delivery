@@ -36,7 +36,20 @@ class FakeBackend {
     String day(int add) => isoDate(DateTime(now.year, now.month, now.day + add));
     (catalog['settings'] as Map<String, dynamic>)
       ..['tsFrom'] = day(1)
-      ..['tsTo'] = day(6);
+      ..['tsTo'] = day(6)
+      // Хүргэх цагууд (сервер УБ цагаар тооцдог): өнөөдөр 18:00-аас, маргааш 10:00–21:00
+      ..['slotDays'] = [
+        {
+          'date': day(0),
+          'label': 'Өнөөдөр',
+          'times': ['18:00–19:00', '19:00–20:00', '20:00–21:00'],
+        },
+        {
+          'date': day(1),
+          'label': 'Маргааш',
+          'times': [for (var h = 10; h < 21; h++) '$h:00–${h + 1}:00'],
+        },
+      ];
     on('GET /api/app/settings', (_, _) => catalog['settings']);
     on('GET /api/app/animals', (_, _) => catalog['animals']);
     on('GET /api/app/products', (_, _) => catalog['products']);

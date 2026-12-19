@@ -54,6 +54,24 @@ class Address {
   }
 }
 
+/// Хүргэх цагийн өдөр (/settings slotDays): серверийн УБ цагаар тооцсон 1 цагийн завсрууд
+class SlotDay {
+  final String date; // yyyy-MM-dd
+  final String label; // Өнөөдөр | Маргааш
+  final List<String> times; // "15:00–16:00"
+
+  const SlotDay({required this.date, required this.label, this.times = const []});
+
+  factory SlotDay.fromJson(dynamic json) {
+    final j = _map(json);
+    return SlotDay(
+      date: _str(j['date']),
+      label: _str(j['label']),
+      times: (j['times'] is List ? j['times'] as List : const []).whereType<String>().toList(),
+    );
+  }
+}
+
 /// Ажлын цаг, нээлттэй эсэх, хүргэлтийн төлбөр (/settings)
 class ShopSettings {
   final bool isOpen;
@@ -67,6 +85,9 @@ class ShopSettings {
   final String? tsFrom;
   final String? tsTo;
 
+  /// Хүргэх цагууд: өнөөдрийн үлдсэн, маргаашийн (ажлын цагаас, backend тооцно)
+  final List<SlotDay> slotDays;
+
   const ShopSettings({
     this.isOpen = true,
     this.openNow = true,
@@ -76,6 +97,7 @@ class ShopSettings {
     this.deliveryFee = 5000,
     this.tsFrom,
     this.tsTo,
+    this.slotDays = const [],
   });
 
   factory ShopSettings.fromJson(dynamic json) {
@@ -89,6 +111,7 @@ class ShopSettings {
       deliveryFee: _int(j['deliveryFee']),
       tsFrom: j['tsFrom'] is String ? j['tsFrom'] as String : null,
       tsTo: j['tsTo'] is String ? j['tsTo'] as String : null,
+      slotDays: _list(j['slotDays']).map(SlotDay.fromJson).toList(),
     );
   }
 }
