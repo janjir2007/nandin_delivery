@@ -1,0 +1,42 @@
+name: nandin_courier
+description: "NandinMeat King Tower — хүргэлтийн ажилтны апп (Хүргэлт)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  http: ^1.7.0
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.6.0
+  # app/-аас ялгаатай цорын ганц сан: утас залгах, газрын зураг нээх
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # reference/demo.html-ийн зургууд: хоосон төлөв (fchi, fbuuz), жишээ маршрут (map)
+    - assets/art/
+  fonts:
+    # Geologica: Ө, Ү, ₮ бүгд бий (SIL OFL, assets/fonts/OFL.txt)
+    - family: Geologica
+      fonts:
+        - asset: assets/fonts/Geologica-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Geologica-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geologica-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Geologica-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Geologica-ExtraBold.ttf
+          weight: 800

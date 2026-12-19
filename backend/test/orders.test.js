@@ -296,6 +296,7 @@ test('full flow: store → courier → delivered; every step is an OrderEvent; p
   assert.equal(r.body.paymentStatus, 'paid');
   assert.equal(r.body.paidAmount, 64800);
   assert.equal(r.body.pointsEarned, 598); // 59,800₮ / 100
+  assert.equal(r.body.collectedAmount, 64800);
   assert.ok(r.body.deliveredAt);
 
   // Дууссан захиалгыг хэн ч хөдөлгөхгүй
@@ -553,6 +554,10 @@ test('weighing a paid order up saves dueAmount; store and courier see it; collec
   assert.equal(done.body.paidAmount, done.body.total);
   assert.equal(done.body.dueAmount, 0);
   assert.equal(done.body.toCollect, 0);
+  // Хаалган дээр зөвхөн зөрүүг авсан
+  assert.equal(done.body.collectedAmount, 7980);
+  const today = await h.api('GET', '/api/staff/orders?scope=today', { token: k1 });
+  assert.equal(today.body.find((x) => x.id === o.id).collectedAmount, 7980);
 });
 
 test('weighing a paid order down gives a refund, not a due amount; unpaid orders collect the total', async () => {

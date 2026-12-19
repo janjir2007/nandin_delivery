@@ -286,6 +286,7 @@ async function changeStatus(orderId, actor, { status, reason = '' }, { customerI
       if (order.pointsEarned) {
         await Customer.increment({ points: order.pointsEarned }, { where: { id: order.customerId }, transaction });
       }
+      order.collectedAmount = toCollect(order);
       // Бэлэн мөнгө, карт хүргэлтийн үед төлөгдөнө
       if (order.paymentStatus === 'unpaid') {
         order.paymentStatus = 'paid';
