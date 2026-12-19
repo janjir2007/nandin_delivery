@@ -15,6 +15,8 @@ test("store moves an order new → preparing (weighs) → ready; courier's step 
   await expect(newCol.locator(`[data-order="${o.number}"]`)).toBeVisible();
   await expect(card(page, o.number)).toContainText(money(o.total));
   await expect(card(page, o.number)).toContainText(`Хүргэхэд авах: ${money(o.total)}`);
+  // Захиалагчийн сонгосон хүргэх цаг
+  await expect(card(page, o.number)).toContainText("Маргааш 10:00–11:00");
 
   await card(page, o.number).getByRole("button", { name: "Хүлээж авах" }).click();
   await expect(column(page, "Бэлтгэж байна").locator(`[data-order="${o.number}"]`)).toBeVisible();

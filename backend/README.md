@@ -46,7 +46,7 @@ Postgres-ийн хэрэглэгч, нууц үгийг `.env`-ээс уншин
 |---|---|
 | `POST /auth/send-code` `{phone}` | SMS код (mock: `1234`, live: 6 оронтой). Утас бүрд өдөрт 10 удаа (УБ) |
 | `POST /auth/verify` `{phone, code}` | → `{token, customer, isNew}`; шинэ бол нэрээ `PUT /me`-ээр |
-| `GET /settings` | ажлын цаг, `openNow`, хүргэлтийн төлбөр, Цагаан сарын хүргэх өдрүүд `tsFrom`–`tsTo` (null бол урьдчилсан захиалга авахгүй) |
+| `GET /settings` | ажлын цаг, `openNow`, хүргэлтийн төлбөр, Цагаан сарын хүргэх өдрүүд `tsFrom`–`tsTo` (null бол урьдчилсан захиалга авахгүй), хүргэх цагууд `slotDays: [{ date, label: "Өнөөдөр"\|"Маргааш", times: ["15:00–16:00", …] }]` (УБ цагаар, ажлын цагаас) |
 | `GET /categories`, `GET /animals` | амьтан бүр хэсгүүдтэйгээ |
 | `GET /products?category=&animal=&q=&featured=true`, `GET /products/:id` | сонголтуудтай |
 | `POST /cart/preview` | сагсны үнэ (нэвтрээгүй ч болно) |
@@ -67,7 +67,8 @@ Postgres-ийн хэрэглэгч, нууц үгийг `.env`-ээс уншин
 { "productId": 48, "packs": { "5": 3, "2": 1, "1": 1 } }  // pack: уутаар
 { "productId": 48, "kg": 8 }                             // pack: бүхэл кг-аас
 ```
-Захиалга: `{ type: "normal"|"ts", addressId, items, paymentMethod: "qpay"|"card"|"cash", timeSlot?: "18:00–19:00", deliveryDate?: "YYYY-MM-DD" (ts), note?, promoCode?, usePoints? }`.
+Захиалга: `{ type: "normal"|"ts", addressId, items, paymentMethod: "qpay"|"card"|"cash", asap?: true, timeSlot?: "18:00–19:00", deliveryDate?: "YYYY-MM-DD", note?, promoCode?, usePoints? }`.
+Энгийн захиалгад цаг заавал: `asap: true` (зөвхөн дэлгүүр одоо нээлттэй үед) эсвэл `deliveryDate` (өнөөдөр/маргааш) + `timeSlot` (`slotDays`-ийн нэг). Цагаан сарын захиалгад зөвхөн `deliveryDate` (`tsFrom`–`tsTo`, маргаашаас хойш).
 
 ### `/api/staff` — дэлгүүр (`D-..`) ба хүргэлт (`K-..`)
 | | |
@@ -94,7 +95,7 @@ Postgres-ийн хэрэглэгч, нууц үгийг `.env`-ээс уншин
 | `POST /orders/:id/status`, `/confirm`, `/items/:itemId/weigh` | дэлгүүрийн эрхтэй ижил |
 | `GET /reports/summary?from=&to=` | тоо, орлого, өдрөөр, шилдэг бараа |
 | `GET /reports/history?status=&from=&to=` | дууссан захиалгууд |
-| `GET/PUT /settings` | нээх/хаах: бүх админ; цаг, төлбөр, Цагаан сарын өдрүүд (`tsFrom`, `tsTo`, хоёулаа эсвэл null, ≤31 хоног): owner |
+| `GET/PUT /settings` | нээх/хаах: бүх админ; цаг, төлбөр, Цагаан сарын өдрүүд (`tsFrom`, `tsTo`, хоёулаа эсвэл null, ≤90 хоног): owner |
 | `GET/POST/PUT /staff` | зөвхөн owner |
 
 ### `/api/pay`

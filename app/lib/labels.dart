@@ -85,6 +85,14 @@ String tsDayLabel(String iso) {
   return '${d.month}/${d.day}, ${weekdays[d.weekday - 1]}';
 }
 
+/// Товлосон хүргэлтийн өдөр: "Өнөөдөр", "Маргааш", эсвэл "12/21"
+String slotDay(String? ymd, DateTime now) {
+  if (ymd == null || ymd.isEmpty) return '';
+  if (ymd == isoDate(now)) return 'Өнөөдөр';
+  if (ymd == isoDate(DateTime(now.year, now.month, now.day + 1))) return 'Маргааш';
+  return tsDayLabel(ymd).split(', ').first;
+}
+
 String hhmm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
 const sessionExpiredMessage = 'Нэвтрэлтийн хугацаа дууссан. Дахин нэвтэрнэ үү.';

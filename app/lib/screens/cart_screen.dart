@@ -9,6 +9,7 @@ import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
+import '../widgets/calendar.dart';
 import '../widgets/icons.dart';
 import '../widgets/motion.dart';
 import '../widgets/order_widgets.dart';
@@ -59,8 +60,6 @@ class _CartScreenState extends State<CartScreen> {
     _promo.dispose();
     super.dispose();
   }
-
-  List<String> _slots(AppState app) => deliverySlots(app.settings, DateTime.now());
 
   Future<void> _applyPromo() async {
     setState(() {
@@ -125,32 +124,92 @@ class _CartScreenState extends State<CartScreen> {
     );
   }
 
+  /// "Хэзээ хүргэх вэ?": Аль болох хурдан (хаалттай үед идэвхгүй), Өнөөдөр, Маргааш — цагууд серверийн slotDays-аас
   void _timeSheet() {
+    unawaited(AppScope.read(context).refreshSettings());
     showSheet<void>(
       context,
       title: 'Хэзээ хүргэх вэ?',
       builder: (ctx) {
-        final app = AppScope.of(ctx);
+        final s = AppScope.of(ctx).settings;
         final cart = CartScope.of(ctx);
-        final slots = _slots(app);
-        return RowsBox(
+        final chosen = cart.validSlot;
+        void pick(DeliverySlot v) {
+          cart.setSlot(v);
+          Navigator.of(ctx).pop();
+        }
+
+        final asapOn = chosen?.asap ?? false;
+        final days = s.slotDays.where((d) => d.times.isNotEmpty).toList();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final (i, s) in slots.indexed)
-              RadioRow(
-                label: s,
-                selected: cart.slot == i,
-                last: i == slots.length - 1,
-                onTap: () {
-                  cart.setSlot(i);
-                  Navigator.of(ctx).pop();
-                },
-                child: Row(
-                  children: [
-                    const AppIcon('clock'),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(s)),
-                  ],
+            Semantics(
+              inMutuallyExclusiveGroup: true,
+              checked: asapOn,
+              child: Pressable(
+                key: const Key('asap'),
+                onTap: s.openNow ? () => pick(const DeliverySlot.asap()) : null,
+                label: s.openNow ? '$asapLabel, ~45 мин' : '$asapLabel, одоо хаалттай',
+                selected: asapOn,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 58),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: C.line, width: 1.5),
+                    borderRadius: BorderRadius.circular(17),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              const TextSpan(text: asapLabel),
+                              TextSpan(
+                                text: s.openNow ? ' · ~45 мин' : ' · одоо хаалттай',
+                                style: const TextStyle(color: C.mute, fontSize: 14),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      RadioDot(selected: asapOn),
+                    ],
+                  ),
                 ),
+              ),
+            ),
+            for (final d in days) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(2, 16, 0, 8),
+                child: Semantics(
+                  header: true,
+                  child: Text(d.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                ),
+              ),
+              GridView(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 8, crossAxisSpacing: 8, mainAxisExtent: 48),
+                children: [
+                  for (final t in d.times)
+                    _SlotButton(
+                      key: ValueKey('slot-${d.date}-$t'),
+                      text: t,
+                      label: '${d.label} $t',
+                      selected: chosen != null && chosen.date == d.date && chosen.time == t,
+                      onTap: () => pick(DeliverySlot(d.date, t, d.label)),
+                    ),
+                ],
+              ),
+            ],
+            if (days.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 16),
+                child: Text('Одоогоор товлох цаг алга. Түр хүлээгээд дахин оролдоно уу.', style: mute),
               ),
           ],
         );
@@ -158,6 +217,7 @@ class _CartScreenState extends State<CartScreen> {
     );
   }
 
+  /// "Аль өдөр хүргэх вэ?": сарын хуанли (tsFrom–tsTo, маргаашаас хойш)
   void _daySheet() {
     showSheet<void>(
       context,
@@ -166,48 +226,13 @@ class _CartScreenState extends State<CartScreen> {
         final cart = CartScope.of(ctx);
         final days = tsDays(AppScope.of(ctx).settings, DateTime.now());
         if (days.isEmpty) return const Text('Цагаан сарын урьдчилсан захиалга одоогоор авахгүй байна.', style: mute);
-        return GridView.count(
-          crossAxisCount: 3,
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 1.7,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            for (final d in days)
-              Builder(
-                builder: (_) {
-                  final on = cart.tsDay == d;
-                  final parts = tsDayLabel(d).split(', ');
-                  return Pressable(
-                    selected: on,
-                    label: tsDayLabel(d),
-                    onTap: () {
-                      cart.setTsDay(d);
-                      Navigator.of(ctx).pop();
-                    },
-                    child: Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: on ? C.blue : Colors.white,
-                        border: Border.all(color: on ? C.blue : C.line, width: 1.5),
-                        borderRadius: BorderRadius.circular(17),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            parts[0],
-                            style: TextStyle(fontWeight: FontWeight.w600, height: 1.2, color: on ? Colors.white : C.ink),
-                          ),
-                          Text(parts.length > 1 ? parts[1] : '', style: TextStyle(fontSize: 14, color: on ? C.blueText : C.mute)),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-          ],
+        return TsCalendar(
+          days: days,
+          selected: cart.tsDay,
+          onPick: (d) {
+            cart.setTsDay(d);
+            Navigator.of(ctx).pop();
+          },
         );
       },
     );
@@ -261,10 +286,11 @@ class _CartScreenState extends State<CartScreen> {
     }
     if (cart.address == null) return _addressSheet();
     if (_ts && cart.tsDay == null) return _daySheet();
+    if (!_ts && cart.validSlot == null) return _timeSheet();
     setState(() => _busy = true);
     try {
       cart.note = _note.text;
-      final order = await cart.place(widget.type, slots: _slots(app));
+      final order = await cart.place(widget.type);
       if (!mounted) return;
       final nav = Navigator.of(context, rootNavigator: true);
       nav.popUntil((r) => r.isFirst);
@@ -327,7 +353,7 @@ class _CartScreenState extends State<CartScreen> {
   Widget _body(AppState app, CartState cart, CartBag b) {
     final priced = b.priced;
     final p = b.preview;
-    final slots = _slots(app);
+    final slot = cart.validSlot;
     final mixed = b.lines.any((l) => l.product.category == 'hot') && b.lines.any((l) => l.product.category != 'hot');
     return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -351,7 +377,9 @@ class _CartScreenState extends State<CartScreen> {
                   ? PkRow(icon: 'clock', title: 'Аль өдөр хүргэх вэ?', subtitle: 'Өдрөө сонгоно уу', need: true, onTap: _daySheet)
                   : PkRow(icon: 'clock', title: tsDayLabel(cart.tsDay!), subtitle: 'Хүргэх өдөр', onTap: _daySheet)
             else
-              PkRow(icon: 'clock', title: slots[cart.slot.clamp(0, slots.length - 1)], onTap: _timeSheet),
+              slot == null
+                  ? PkRow(icon: 'clock', title: 'Хүргэх цаг', subtitle: 'Цагаа сонгоно уу', need: true, onTap: _timeSheet)
+                  : PkRow(icon: 'clock', title: slot.label, subtitle: 'Хүргэх цаг · солих бол дарна уу', onTap: _timeSheet),
             PkRow(
               icon: paymentIcons[cart.payment]!,
               title: paymentLabels[cart.payment]!,
@@ -502,7 +530,7 @@ class _CartScreenState extends State<CartScreen> {
     }
     if (app.loggedIn && cart.address == null) return Btn('Хаягаа сонгох', icon: 'pin', onTap: _addressSheet);
     if (app.loggedIn && _ts && cart.tsDay == null) return Btn('Өдрөө сонгох', icon: 'clock', onTap: _daySheet);
-    if (!_ts && !app.settings.openNow) return const Btn('Одоо захиалга авахгүй байна');
+    if (app.loggedIn && !_ts && cart.validSlot == null) return Btn('Цагаа сонгох', icon: 'clock', onTap: _timeSheet);
     final label = !app.loggedIn ? 'Нэвтрээд захиалах' : (cart.payment == 'qpay' ? 'QPay-ээр төлөх' : 'Захиалах');
     return Btn(
       label,
@@ -717,6 +745,34 @@ class AppSwitch extends StatelessWidget {
             decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
           ),
         ),
+      ),
+    ),
+  );
+}
+
+/// "Хэзээ хүргэх вэ?" sheet-ийн цагийн товч (demo .days.tms)
+class _SlotButton extends StatelessWidget {
+  final String text;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  const _SlotButton({super.key, required this.text, required this.label, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    label: label,
+    selected: selected,
+    child: Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: selected ? C.red : Colors.white,
+        border: Border.all(color: selected ? C.red : C.line, width: 1.5),
+        borderRadius: BorderRadius.circular(17),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontWeight: FontWeight.w600, color: selected ? Colors.white : C.ink, fontFeatures: tabular),
       ),
     ),
   );

@@ -53,10 +53,11 @@ void main() {
   testWidgets('cart offers exactly the server days and sends the chosen one', (t) async {
     final b = FakeBackend();
     final now = DateTime.now();
-    String day(int add) => isoDate(DateTime(now.year, now.month, now.day + add));
+    // Дараа сарын 10–12 (үргэлж ирээдүйд, нэг сард)
+    String day(int d) => isoDate(DateTime(now.year, now.month + 1, d));
     (b.catalog['settings'] as Map<String, dynamic>)
-      ..['tsFrom'] = day(2)
-      ..['tsTo'] = day(4);
+      ..['tsFrom'] = day(10)
+      ..['tsTo'] = day(12);
     final uuts = b.productByCode('uuts0');
     b.on(
       'POST /api/app/cart/preview',
@@ -85,19 +86,25 @@ void main() {
     expect(find.text('Аль өдөр хүргэх вэ?'), findsOneWidget);
     await tapText(t, 'Өдрөө сонгох');
 
-    // 3 өдөр (маргааш биш, нөгөөдөр–3 хоногийн дараа)
-    final labels = [for (var i = 2; i <= 4; i++) tsDayLabel(day(i)).split(', ').first];
-    for (final l in labels) {
-      expect(find.text(l), findsOneWidget);
+    // Сарын хуанли: зөвхөн серверийн 3 өдөр сонгогдоно, бусад (9, 13) бүдэг
+    String md(String iso) => tsDayLabel(iso).split(', ').first;
+    expect(find.text('Хүргэх боломжтой: ${md(day(10))} – ${md(day(12))}'), findsOneWidget);
+    for (var i = 10; i <= 12; i++) {
+      expect(find.byKey(ValueKey('day-${day(i)}')), findsOneWidget);
     }
-    expect(find.text(tsDayLabel(day(1)).split(', ').first), findsNothing);
-    expect(find.text(tsDayLabel(day(5)).split(', ').first), findsNothing);
+    expect(find.byKey(ValueKey('day-${day(9)}')), findsNothing);
+    expect(find.byKey(ValueKey('day-${day(13)}')), findsNothing);
+    expect(find.text('9'), findsOneWidget); // бүдэг тоо харагдана
 
-    await tapText(t, labels[1]);
-    expect(app.cart.tsDay, day(3));
+    await t.tap(find.byKey(ValueKey('day-${day(11)}')));
+    await settle(t);
+    expect(app.cart.tsDay, day(11));
+    expect(find.text('Аль өдөр хүргэх вэ?'), findsNothing); // sheet хаагдсан
+    expect(find.text(tsDayLabel(day(11))), findsOneWidget);
+    expect(find.text('Хүргэх өдөр'), findsOneWidget);
     await tapText(t, 'Захиалах');
     expect(sent!['type'], 'ts');
-    expect(sent!['deliveryDate'], day(3));
+    expect(sent!['deliveryDate'], day(11));
   });
 
   testWidgets('a chosen day dropped by the admin is cleared on settings refresh', (t) async {

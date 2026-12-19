@@ -162,97 +162,102 @@ class _ProductScreenState extends State<ProductScreen> {
       value: overlayDark,
       child: Scaffold(
         backgroundColor: C.bg,
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  Stack(
+            Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
                     children: [
-                      Container(
-                        height: stageH,
-                        color: categoryColor(p.category),
-                        padding: EdgeInsets.only(top: top + 10, bottom: p.byKg ? 34 : 0),
-                        alignment: Alignment.center,
-                        child: SizedBox(
-                          key: _art,
-                          width: 286,
-                          child: AspectRatio(aspectRatio: 4 / 3, child: ProductImage(p)),
+                      Stack(
+                        children: [
+                          Container(
+                            height: stageH,
+                            color: categoryColor(p.category),
+                            padding: EdgeInsets.only(top: top + 10, bottom: p.byKg ? 34 : 0),
+                            alignment: Alignment.center,
+                            child: SizedBox(
+                              key: _art,
+                              width: 286,
+                              child: AspectRatio(aspectRatio: 4 / 3, child: ProductImage(p)),
+                            ),
+                          ),
+                          Positioned(
+                            right: 16,
+                            top: top + 2,
+                            child: Pop(
+                              trigger: fav,
+                              child: IconBtn('heart', label: 'Дуртай бараа', bg: Colors.white, color: C.red, fill: fav ? C.red : null, onTap: _fav),
+                            ),
+                          ),
+                          if (p.byKg) Padding(padding: EdgeInsets.fromLTRB(14, stageH - 34, 14, 0), child: _scale()),
+                        ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Semantics(header: true, child: Text(p.name, style: heading(27))),
+                            if (p.subtitle.isNotEmpty) Text(p.subtitle, style: mute),
+                            if (p.description.isNotEmpty) ...[const SizedBox(height: 14), Text(p.description)],
+                            if (p.byPack) ...[const SizedBox(height: 14), _packGroup()],
+                            for (final (i, g) in p.optionGroups.indexed) ...[const SizedBox(height: 14), _group(g, i)],
+                            if (p.byKg) ...[
+                              const SizedBox(height: 14),
+                              const NoteBox(
+                                child: Text('Нэг хүнд 300 г-аар тооцов. Дэлгүүр яг жинг баталгаажуулахад эцсийн үнэ бага зэрэг өөрчлөгдөж болно.'),
+                              ),
+                            ],
+                            if (productInfo(p).isNotEmpty) ...[const SizedBox(height: 14), InfoRows(productInfo(p))],
+                          ],
                         ),
                       ),
-                      Positioned(left: 16, top: top + 2, child: const BackCircle()),
-                      Positioned(
-                        right: 16,
-                        top: top + 2,
-                        child: Pop(
-                          trigger: fav,
-                          child: IconBtn('heart', label: 'Дуртай бараа', bg: Colors.white, color: C.red, fill: fav ? C.red : null, onTap: _fav),
-                        ),
-                      ),
-                      if (p.byKg) Padding(padding: EdgeInsets.fromLTRB(14, stageH - 34, 14, 0), child: _scale()),
                     ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Semantics(header: true, child: Text(p.name, style: heading(27))),
-                        if (p.subtitle.isNotEmpty) Text(p.subtitle, style: mute),
-                        if (p.description.isNotEmpty) ...[const SizedBox(height: 14), Text(p.description)],
-                        if (p.byPack) ...[const SizedBox(height: 14), _packGroup()],
-                        for (final (i, g) in p.optionGroups.indexed) ...[const SizedBox(height: 14), _group(g, i)],
-                        if (p.byKg) ...[
-                          const SizedBox(height: 14),
-                          const NoteBox(
-                            child: Text('Нэг хүнд 300 г-аар тооцов. Дэлгүүр яг жинг баталгаажуулахад эцсийн үнэ бага зэрэг өөрчлөгдөж болно.'),
-                          ),
-                        ],
-                        if (productInfo(p).isNotEmpty) ...[const SizedBox(height: 14), InfoRows(productInfo(p))],
+                ),
+                Foot(
+                  child: Row(
+                    children: [
+                      if (!p.byKg) ...[
+                        QtyStepper(
+                          value: '$_n',
+                          onMinus: _n > 1
+                              ? () {
+                                  setState(() => _n--);
+                                  _quote();
+                                }
+                              : null,
+                          onPlus: _n < 20
+                              ? () {
+                                  setState(() => _n++);
+                                  _quote();
+                                }
+                              : null,
+                        ),
+                        const SizedBox(width: 12),
                       ],
-                    ),
+                      Expanded(
+                        child: p.inStock
+                            ? Btn(
+                                'Сагслах',
+                                onTap: _add,
+                                trailing: _price != null
+                                    ? Money(_price!, prefix: p.byKg ? '≈ ' : '', key: const Key('price'))
+                                    : _quoting
+                                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                    : const SizedBox.shrink(),
+                              )
+                            : const Btn('Дууссан'),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Foot(
-              child: Row(
-                children: [
-                  if (!p.byKg) ...[
-                    QtyStepper(
-                      value: '$_n',
-                      onMinus: _n > 1
-                          ? () {
-                              setState(() => _n--);
-                              _quote();
-                            }
-                          : null,
-                      onPlus: _n < 20
-                          ? () {
-                              setState(() => _n++);
-                              _quote();
-                            }
-                          : null,
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    child: p.inStock
-                        ? Btn(
-                            'Сагслах',
-                            onTap: _add,
-                            trailing: _price != null
-                                ? Money(_price!, prefix: p.byKg ? '≈ ' : '', key: const Key('price'))
-                                : _quoting
-                                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                                : const SizedBox.shrink(),
-                          )
-                        : const Btn('Дууссан'),
-                  ),
-                ],
-              ),
-            ),
+            const FixedBack(),
           ],
         ),
       ),

@@ -76,8 +76,10 @@ void main() {
     expect(find.text('20,002₮'), findsOneWidget);
     expect(find.text('92,750₮'), findsOneWidget);
     expect(find.text('Ойролцоо дүн'), findsOneWidget);
-    expect(find.text('QPay-ээр төлөх'), findsOneWidget);
-    expect(find.text('≈ 97,750₮'), findsOneWidget);
+    // Хүргэх цаг анхдагчгүй: сонгох хүртэл захиалах товч "Цагаа сонгох"
+    expect(find.text('Цагаа сонгоно уу'), findsOneWidget);
+    expect(find.text('Цагаа сонгох'), findsOneWidget);
+    expect(find.text('QPay-ээр төлөх'), findsNothing);
     expect(find.text('1 ш'), findsOneWidget);
     expect(find.text('1.5 кг'), findsOneWidget);
     expect(find.text('Гэр'), findsOneWidget);
@@ -131,7 +133,7 @@ void main() {
     expect(b.bodies('POST /api/app/cart/preview').last['promoCode'], 'NANDIN10');
     expect(find.text('NANDIN10, 10% хямдарлаа'), findsOneWidget);
     expect(find.text('−9,275₮'), findsOneWidget);
-    expect(find.text('≈ 88,475₮'), findsOneWidget);
+    expect(find.text('88,475₮'), findsOneWidget); // серверийн нийт дүн (товч дээр цаг сонгосны дараа)
   });
 
   testWidgets('points switch asks the server to apply points', (t) async {
@@ -157,6 +159,13 @@ void main() {
     await tapText(t, 'Бэлнээр');
     expect(find.text('Захиалах'), findsOneWidget);
 
+    // Цаг сонгоогүй тул эхлээд цагаа сонгуулна
+    expect(find.text('Цагаа сонгох'), findsOneWidget);
+    await tapText(t, 'Цагаа сонгох');
+    await t.tap(find.byKey(const Key('asap')));
+    await settle(t);
+    expect(find.text('Захиалах'), findsOneWidget);
+
     await t.enterText(find.byType(TextField).first, 'Орцны код 1234');
     await tapText(t, 'Захиалах');
     expect(sent, isNotNull);
@@ -164,13 +173,15 @@ void main() {
     expect(sent!['addressId'], 3);
     expect(sent!['paymentMethod'], 'cash');
     expect(sent!['note'], 'Орцны код 1234');
-    expect(sent!.containsKey('timeSlot'), isFalse); // аль болох хурдан
+    expect(sent!['asap'], true); // аль болох хурдан
+    expect(sent!.containsKey('timeSlot'), isFalse);
     expect(sent!['items'], hasLength(2));
     expect(sent!.keys.any((k) => k.toLowerCase().contains('total') || k.toLowerCase().contains('price')), isFalse);
 
     expect(find.text('Захиалга №1043'), findsOneWidget);
     expect(find.text('Захиалга өгсөн'), findsOneWidget);
     expect(app.cart.normal.lines, isEmpty);
+    expect(app.cart.slot, isNull); // дараагийн захиалгад дахин сонгоно
   });
 
   testWidgets('guest: order button asks to log in', (t) async {

@@ -47,6 +47,15 @@ export function dayLabel(ymd: string) {
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}, ${WEEKDAYS[d.getUTCDay()]}`;
 }
 
+// Хүргэх цаг: "Аль болох хурдан", "Өнөөдөр 18:00–19:00", "Маргааш 10:00–11:00", ЦС: "Урьдчилсан, 2/3, Лхагва"
+export function whenText(o: Pick<Order, "type" | "asap" | "deliveryDate" | "timeSlot">, today = ubDate()): string {
+  if (o.type === "ts") return o.deliveryDate ? `Урьдчилсан, ${dayLabel(o.deliveryDate)}` : "Урьдчилсан";
+  if (o.asap || !o.timeSlot) return "Аль болох хурдан";
+  if (!o.deliveryDate) return o.timeSlot;
+  const day = o.deliveryDate === today ? "Өнөөдөр" : o.deliveryDate === addDays(today, 1) ? "Маргааш" : dayLabel(o.deliveryDate);
+  return `${day} ${o.timeSlot}`;
+}
+
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   new: "Шинэ",
   preparing: "Бэлтгэж байна",

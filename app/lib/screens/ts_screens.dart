@@ -85,80 +85,86 @@ class TsScreen extends StatelessWidget {
       value: overlayLight,
       child: Scaffold(
         backgroundColor: C.bg,
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  Container(
-                    padding: EdgeInsets.fromLTRB(22, top + 54, 22, 48),
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(begin: Alignment(-.17, -1), end: Alignment(.17, 1), colors: [Color(0xFF2F6FC0), Color(0xFF12366C)]),
-                    ),
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        const Positioned(right: -44, bottom: -8, width: 218, child: Art('idee')),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: 220,
-                              child: Semantics(
-                                header: true,
-                                child: Text('Цагаан сарын захиалга', style: heading(34, color: Colors.white).copyWith(height: 1.04)),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            const SizedBox(
-                              width: 190,
-                              child: Text('Ууц, өвчүүгээ эртхэн захиалаад баярын өмнө хүлээн ав', style: TextStyle(color: C.blueText)),
-                            ),
-                          ],
+            Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.fromLTRB(22, top + 54, 22, 48),
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(begin: Alignment(-.17, -1), end: Alignment(.17, 1), colors: [Color(0xFF2F6FC0), Color(0xFF12366C)]),
                         ),
-                      ],
-                    ),
-                  ),
-                  Transform.translate(
-                    offset: const Offset(0, -26),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
-                      decoration: const BoxDecoration(
-                        color: C.bg,
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (final (i, g) in groups.indexed) ...[
-                            if (i > 0) const SizedBox(height: 12),
-                            Stagger(index: i, child: _big(context, app, g)),
-                          ],
-                          if (packs.isNotEmpty) ...[
-                            const SizedBox(height: 12),
-                            Row(
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            const Positioned(right: -44, bottom: -8, width: 218, child: Art('idee')),
+                            Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                for (final (i, p) in packs.indexed) ...[
-                                  if (i > 0) const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Stagger(index: groups.length + i, child: _half(context, p)),
+                                SizedBox(
+                                  width: 220,
+                                  child: Semantics(
+                                    header: true,
+                                    child: Text('Цагаан сарын захиалга', style: heading(34, color: Colors.white).copyWith(height: 1.04)),
                                   ),
-                                ],
-                                if (packs.length == 1) const Expanded(child: SizedBox()),
+                                ),
+                                const SizedBox(height: 10),
+                                const SizedBox(
+                                  width: 190,
+                                  child: Text('Ууц, өвчүүгээ эртхэн захиалаад баярын өмнө хүлээн ав', style: TextStyle(color: C.blueText)),
+                                ),
                               ],
                             ),
                           ],
-                          if (ts.isEmpty) const EmptyState(art: 'uuts', title: 'Одоогоор бараа алга', text: 'Удахгүй нэмэгдэнэ.'),
-                        ],
+                        ),
                       ),
-                    ),
+                      Transform.translate(
+                        offset: const Offset(0, -26),
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
+                          decoration: const BoxDecoration(
+                            color: C.bg,
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final (i, g) in groups.indexed) ...[
+                                if (i > 0) const SizedBox(height: 12),
+                                Stagger(index: i, child: _big(context, app, g)),
+                              ],
+                              if (packs.isNotEmpty) ...[
+                                const SizedBox(height: 12),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    for (final (i, p) in packs.indexed) ...[
+                                      if (i > 0) const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Stagger(index: groups.length + i, child: _half(context, p)),
+                                      ),
+                                    ],
+                                    if (packs.length == 1) const Expanded(child: SizedBox()),
+                                  ],
+                                ),
+                              ],
+                              if (ts.isEmpty) const EmptyState(art: 'uuts', title: 'Одоогоор бараа алга', text: 'Удахгүй нэмэгдэнэ.'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                const _TsCartFoot(),
+              ],
             ),
-            const _TsCartFoot(),
+            const FixedBack(),
           ],
         ),
       ),
@@ -254,7 +260,6 @@ class _Stage extends StatelessWidget {
             child: AspectRatio(aspectRatio: 4 / 3, child: art),
           ),
         ),
-        Positioned(left: 16, top: top + 2, child: const BackCircle()),
       ],
     );
   }
@@ -358,107 +363,113 @@ class _TsItemScreenState extends State<TsItemScreen> {
       value: overlayDark,
       child: Scaffold(
         backgroundColor: C.bg,
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  _Stage(bg: info?.bg ?? C.tsBg, art: ProductImage(p), artKey: _art),
-                  Transform.translate(
-                    offset: const Offset(0, -26),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
-                      decoration: const BoxDecoration(
-                        color: C.bg,
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Semantics(header: true, child: Text(title, style: heading(32))),
-                          Text(info?.subtitle ?? p.subtitle, style: mute),
-                          if (p.description.isNotEmpty) ...[const SizedBox(height: 18), Text(p.description)],
-                          const SizedBox(height: 18),
-                          Text('Хэмжээ', style: heading(18)),
-                          const SizedBox(height: 10),
-                          for (final s in sizes) ...[
-                            _SizeCard(
-                              product: s,
-                              selected: s.id == p.id,
-                              onTap: s.inStock
-                                  ? () {
-                                      setState(() => _size = s.id);
-                                      _quote();
-                                    }
-                                  : null,
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          for (final g in options) ...[
-                            const SizedBox(height: 8),
-                            Text(g.title, style: heading(18)),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final o in g.options)
-                                  OptChip(
-                                    '${o.name}${o.priceDelta != 0 ? ' ${delta(o.priceDelta)}' : ''}',
-                                    blue: true,
-                                    selected: (_picked[g.id] ?? g.initial?.id) == o.id,
-                                    onTap: () {
-                                      setState(() => _picked[g.id] = o.id);
-                                      _quote();
-                                    },
-                                  ),
+            Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      _Stage(bg: info?.bg ?? C.tsBg, art: ProductImage(p), artKey: _art),
+                      Transform.translate(
+                        offset: const Offset(0, -26),
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
+                          decoration: const BoxDecoration(
+                            color: C.bg,
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Semantics(header: true, child: Text(title, style: heading(32))),
+                              Text(info?.subtitle ?? p.subtitle, style: mute),
+                              if (p.description.isNotEmpty) ...[const SizedBox(height: 18), Text(p.description)],
+                              const SizedBox(height: 18),
+                              Text('Хэмжээ', style: heading(18)),
+                              const SizedBox(height: 10),
+                              for (final s in sizes) ...[
+                                _SizeCard(
+                                  product: s,
+                                  selected: s.id == p.id,
+                                  onTap: s.inStock
+                                      ? () {
+                                          setState(() => _size = s.id);
+                                          _quote();
+                                        }
+                                      : null,
+                                ),
+                                const SizedBox(height: 10),
                               ],
-                            ),
-                          ],
-                          if (info != null) ...[const SizedBox(height: 18), InfoRows(info.info)],
-                        ],
+                              for (final g in options) ...[
+                                const SizedBox(height: 8),
+                                Text(g.title, style: heading(18)),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final o in g.options)
+                                      OptChip(
+                                        '${o.name}${o.priceDelta != 0 ? ' ${delta(o.priceDelta)}' : ''}',
+                                        blue: true,
+                                        selected: (_picked[g.id] ?? g.initial?.id) == o.id,
+                                        onTap: () {
+                                          setState(() => _picked[g.id] = o.id);
+                                          _quote();
+                                        },
+                                      ),
+                                  ],
+                                ),
+                              ],
+                              if (info != null) ...[const SizedBox(height: 18), InfoRows(info.info)],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                Foot(
+                  child: Row(
+                    children: [
+                      QtyStepper(
+                        value: '$_n',
+                        onMinus: _n > 1
+                            ? () {
+                                setState(() => _n--);
+                                _quote();
+                              }
+                            : null,
+                        onPlus: _n < 20
+                            ? () {
+                                setState(() => _n++);
+                                _quote();
+                              }
+                            : null,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Btn(
+                          p.inStock ? 'Нэмэх' : 'Дууссан',
+                          kind: BtnKind.blue,
+                          onTap: p.inStock ? () => _add(p) : null,
+                          trailing: _price != null
+                              ? Money(_price!)
+                              : _quoting
+                              ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                              : const SizedBox.shrink(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const _TsCartFoot(),
+              ],
             ),
-            Foot(
-              child: Row(
-                children: [
-                  QtyStepper(
-                    value: '$_n',
-                    onMinus: _n > 1
-                        ? () {
-                            setState(() => _n--);
-                            _quote();
-                          }
-                        : null,
-                    onPlus: _n < 20
-                        ? () {
-                            setState(() => _n++);
-                            _quote();
-                          }
-                        : null,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Btn(
-                      p.inStock ? 'Нэмэх' : 'Дууссан',
-                      kind: BtnKind.blue,
-                      onTap: p.inStock ? () => _add(p) : null,
-                      trailing: _price != null
-                          ? Money(_price!)
-                          : _quoting
-                          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                          : const SizedBox.shrink(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const _TsCartFoot(),
+            const FixedBack(),
           ],
         ),
       ),
@@ -657,198 +668,204 @@ class _TsBulkScreenState extends State<TsBulkScreen> {
       value: overlayDark,
       child: Scaffold(
         backgroundColor: C.bg,
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                children: [
-                  _Stage(bg: C.tsBg, art: ProductImage(p), artKey: _art),
-                  Transform.translate(
-                    offset: const Offset(0, -26),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
-                      decoration: const BoxDecoration(
-                        color: C.bg,
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Semantics(header: true, child: Text(p.name, style: heading(32))),
-                          const SizedBox(height: 20),
-                          Text('Хэдэн ширхэг хэрэгтэй вэ?', style: heading(18)),
-                          const SizedBox(height: 10),
-                          GridView.count(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 10,
-                            crossAxisSpacing: 10,
-                            childAspectRatio: 1.75,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            children: [for (final n in _presets) _preset(n)],
+            Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    children: [
+                      _Stage(bg: C.tsBg, art: ProductImage(p), artKey: _art),
+                      Transform.translate(
+                        offset: const Offset(0, -26),
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
+                          decoration: const BoxDecoration(
+                            color: C.bg,
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                           ),
-                          const SizedBox(height: 10),
-                          FieldBox(
-                            child: Row(
-                              children: [
-                                const Text('Өөр тоо', style: TextStyle(fontWeight: FontWeight.w500)),
-                                Expanded(
-                                  child: TextField(
-                                    key: const Key('pieces'),
-                                    controller: _input,
-                                    keyboardType: TextInputType.number,
-                                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5)],
-                                    textAlign: TextAlign.right,
-                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, fontFeatures: tabular),
-                                    decoration: const InputDecoration(border: InputBorder.none),
-                                    onChanged: (v) {
-                                      final n = int.tryParse(v);
-                                      if (n == null || n < 1) return;
-                                      setState(() {
-                                        _pieces = n.clamp(1, _max);
-                                        _packs = null;
-                                      });
-                                      _quote();
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                const Text('ширхэг', style: mute),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          Text('Таны авах уут', style: heading(18)),
-                          const SizedBox(height: 10),
-                          RowsBox(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              for (final z in const [5, 2, 1])
-                                Container(
-                                  constraints: const BoxConstraints(minHeight: 60),
-                                  decoration: const BoxDecoration(
-                                    border: Border(bottom: BorderSide(color: C.line)),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text('$z кг уут', style: const TextStyle(fontWeight: FontWeight.w700)),
-                                            Text('${(z * _per).round()} ширхэг орчим', style: muteS),
-                                          ],
-                                        ),
-                                      ),
-                                      QtyStepper(
-                                        value: '${packs[z] ?? 0}',
-                                        minusLabel: '$z кг уут хасах',
-                                        plusLabel: '$z кг уут нэмэх',
-                                        onMinus: (packs[z] ?? 0) > 0 && kg > z ? () => _stepPack(z, -1) : null,
-                                        onPlus: l == null && _packs == null ? null : () => _stepPack(z, 1),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              SizedBox(
-                                height: 54,
+                              Semantics(header: true, child: Text(p.name, style: heading(32))),
+                              const SizedBox(height: 20),
+                              Text('Хэдэн ширхэг хэрэгтэй вэ?', style: heading(18)),
+                              const SizedBox(height: 10),
+                              GridView.count(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 10,
+                                crossAxisSpacing: 10,
+                                childAspectRatio: 1.75,
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                children: [for (final n in _presets) _preset(n)],
+                              ),
+                              const SizedBox(height: 10),
+                              FieldBox(
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('Нийт ${kgText(kg)} кг', style: const TextStyle(fontWeight: FontWeight.w700)),
-                                    Text('${(kg * _per).round()} ширхэг орчим', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                    const Text('Өөр тоо', style: TextStyle(fontWeight: FontWeight.w500)),
+                                    Expanded(
+                                      child: TextField(
+                                        key: const Key('pieces'),
+                                        controller: _input,
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5)],
+                                        textAlign: TextAlign.right,
+                                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, fontFeatures: tabular),
+                                        decoration: const InputDecoration(border: InputBorder.none),
+                                        onChanged: (v) {
+                                          final n = int.tryParse(v);
+                                          if (n == null || n < 1) return;
+                                          setState(() {
+                                            _pieces = n.clamp(1, _max);
+                                            _packs = null;
+                                          });
+                                          _quote();
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Text('ширхэг', style: mute),
                                   ],
                                 ),
                               ),
-                            ],
-                          ),
-                          for (final g in p.optionGroups) ...[
-                            const SizedBox(height: 20),
-                            Text(g.title, style: heading(18)),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final o in g.options)
-                                  OptChip(
-                                    o.name,
-                                    blue: true,
-                                    selected: (_picked[g.id] ?? g.initial?.id) == o.id,
-                                    onTap: () {
-                                      setState(() => _picked[g.id] = o.id);
-                                      _quote();
-                                    },
+                              const SizedBox(height: 20),
+                              Text('Таны авах уут', style: heading(18)),
+                              const SizedBox(height: 10),
+                              RowsBox(
+                                children: [
+                                  for (final z in const [5, 2, 1])
+                                    Container(
+                                      constraints: const BoxConstraints(minHeight: 60),
+                                      decoration: const BoxDecoration(
+                                        border: Border(bottom: BorderSide(color: C.line)),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text('$z кг уут', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                                Text('${(z * _per).round()} ширхэг орчим', style: muteS),
+                                              ],
+                                            ),
+                                          ),
+                                          QtyStepper(
+                                            value: '${packs[z] ?? 0}',
+                                            minusLabel: '$z кг уут хасах',
+                                            plusLabel: '$z кг уут нэмэх',
+                                            onMinus: (packs[z] ?? 0) > 0 && kg > z ? () => _stepPack(z, -1) : null,
+                                            onPlus: l == null && _packs == null ? null : () => _stepPack(z, 1),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  SizedBox(
+                                    height: 54,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('Нийт ${kgText(kg)} кг', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                        Text('${(kg * _per).round()} ширхэг орчим', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                      ],
+                                    ),
                                   ),
-                              ],
-                            ),
-                          ],
-                          if (p.description.isNotEmpty) ...[const SizedBox(height: 20), Text(p.description)],
-                          const SizedBox(height: 20),
-                          InfoRows(info),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Foot(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if ((l?.discountPct ?? 0) > 0)
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.fromLTRB(9, 9, 14, 9),
-                      decoration: BoxDecoration(color: C.hot, borderRadius: BorderRadius.circular(16)),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(10)),
-                            child: Text(
-                              '−${l!.discountPct}%',
-                              style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600, fontFeatures: tabular),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          const Expanded(
-                            child: Text('Цагаан сарын кг-ийн хөнгөлөлт', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  Btn(
-                    p.inStock ? '${kgText(kg)} кг нэмэх' : 'Дууссан',
-                    kind: BtnKind.blue,
-                    onTap: p.inStock && l != null && !_quoting ? _add : null,
-                    trailing: l == null
-                        ? const SizedBox.shrink()
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (l.discountPct > 0)
-                                Text(
-                                  money(l.fullTotal),
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                    color: C.blueText,
-                                    decoration: TextDecoration.lineThrough,
-                                    decorationColor: C.blueText,
-                                    height: 1.15,
-                                  ),
+                                ],
+                              ),
+                              for (final g in p.optionGroups) ...[
+                                const SizedBox(height: 20),
+                                Text(g.title, style: heading(18)),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final o in g.options)
+                                      OptChip(
+                                        o.name,
+                                        blue: true,
+                                        selected: (_picked[g.id] ?? g.initial?.id) == o.id,
+                                        onTap: () {
+                                          setState(() => _picked[g.id] = o.id);
+                                          _quote();
+                                        },
+                                      ),
+                                  ],
                                 ),
-                              Money(l.total, style: const TextStyle(height: 1.15)),
+                              ],
+                              if (p.description.isNotEmpty) ...[const SizedBox(height: 20), Text(p.description)],
+                              const SizedBox(height: 20),
+                              InfoRows(info),
                             ],
                           ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                Foot(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if ((l?.discountPct ?? 0) > 0)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.fromLTRB(9, 9, 14, 9),
+                          decoration: BoxDecoration(color: C.hot, borderRadius: BorderRadius.circular(16)),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(10)),
+                                child: Text(
+                                  '−${l!.discountPct}%',
+                                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600, fontFeatures: tabular),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                child: Text('Цагаан сарын кг-ийн хөнгөлөлт', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      Btn(
+                        p.inStock ? '${kgText(kg)} кг нэмэх' : 'Дууссан',
+                        kind: BtnKind.blue,
+                        onTap: p.inStock && l != null && !_quoting ? _add : null,
+                        trailing: l == null
+                            ? const SizedBox.shrink()
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (l.discountPct > 0)
+                                    Text(
+                                      money(l.fullTotal),
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w500,
+                                        color: C.blueText,
+                                        decoration: TextDecoration.lineThrough,
+                                        decorationColor: C.blueText,
+                                        height: 1.15,
+                                      ),
+                                    ),
+                                  Money(l.total, style: const TextStyle(height: 1.15)),
+                                ],
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
+            const FixedBack(),
           ],
         ),
       ),

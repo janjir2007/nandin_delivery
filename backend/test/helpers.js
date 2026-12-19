@@ -129,7 +129,8 @@ async function product(code) {
 
 async function order(c, body) {
   return expectOk(await api('POST', '/api/app/orders', {
-    token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', ...body },
+    // Энгийн захиалгад цаг заавал: тестүүд өөрөөр заагаагүй бол "Аль болох хурдан"
+    token: c.token, body: { addressId: c.addressId, paymentMethod: 'cash', asap: true, ...body },
   }), 201);
 }
 

@@ -6,7 +6,7 @@ const { addDays } = require('../../services/dates');
 const { bad, forbidden } = require('../../services/errors');
 
 const OWNER_ONLY = ['openHour', 'closeHour', 'deliveryFee', 'tsFrom', 'tsTo'];
-const TS_MAX_DAYS = 31;
+const TS_MAX_DAYS = 90;
 
 const view = (s) => ({ ...publicSettings(s, clock.now()), soundOn: s.soundOn });
 

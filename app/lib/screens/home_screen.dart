@@ -481,7 +481,7 @@ class ShutNotice extends StatelessWidget {
                   text: settings.isOpen ? 'Одоо хаалттай, ${settings.openHour}:00-д нээнэ' : 'Дэлгүүр түр захиалга авахгүй байна',
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                TextSpan(text: '\nАжлын цаг ${settings.hours}. Цагаан сарын урьдчилсан захиалга авна'),
+                const TextSpan(text: '\nЦаг сонгоод урьдчилан захиалж болно'),
               ],
             ),
             style: const TextStyle(color: Colors.white, fontSize: 15, height: 1.35),

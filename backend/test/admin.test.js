@@ -150,7 +150,7 @@ test('settings: Tsagaan Sar delivery days (owner only, validated, shown to the a
     const bads = [
       [{ tsFrom: '2027-02-06', tsTo: '2027-02-01' }, /эхний өдрөөс хойш/],
       [{ tsFrom: '2027-02-01', tsTo: null }, /хоёуланг нь/],
-      [{ tsFrom: '2027-01-01', tsTo: '2027-02-01' }, /31 хоногоос/],
+      [{ tsFrom: '2027-01-01', tsTo: '2027-04-01' }, /90 хоногоос/],
       [{ tsFrom: '2027-02-30', tsTo: '2027-03-01' }, /YYYY-MM-DD/],
     ];
     for (const [body, msg] of bads) {
@@ -158,6 +158,8 @@ test('settings: Tsagaan Sar delivery days (owner only, validated, shown to the a
       assert.equal(r.status, 400, JSON.stringify(body));
       assert.match(r.body.message, msg);
     }
+    // 90 хоног яг болно (1/1 – 3/31)
+    assert.equal((await put(owner, { tsFrom: '2027-01-01', tsTo: '2027-03-31' })).status, 200);
     const ok = await put(owner, { tsFrom: '2027-01-31', tsTo: '2027-02-06' });
     assert.equal(ok.status, 200);
     assert.equal(ok.body.tsFrom, '2027-01-31');

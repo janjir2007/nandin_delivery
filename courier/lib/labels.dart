@@ -39,10 +39,22 @@ String lineQty(OrderLine l) {
   return '${kgText(l.weighedKg ?? l.quantity)}${nb}кг';
 }
 
-/// Хүргэх цаг (demo o.tm): "Аль болох хурдан", "18:00–19:00", "2/3, Лхагва" (Цагаан сар)
+/// Хүргэх цаг (demo o.tm): "Аль болох хурдан", "Маргааш 18:00–19:00", "2/3, Лхагва" (Цагаан сар)
 String whenText(Order o) {
   if (o.type == 'ts' && o.deliveryDate != null) return dayLabel(o.deliveryDate!);
-  if (!o.asap && o.timeSlot.isNotEmpty) return o.timeSlot;
+  if (!o.asap && o.timeSlot.isNotEmpty) {
+    // Энгийн захиалгын товлосон цаг: "Өнөөдөр 18:00–19:00", "Маргааш 10:00–11:00"
+    final d = o.deliveryDate;
+    if (d == null) return o.timeSlot;
+    final now = DateTime.now();
+    String iso(DateTime x) => '${x.year}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+    final day = d == iso(now)
+        ? 'Өнөөдөр'
+        : d == iso(DateTime(now.year, now.month, now.day + 1))
+        ? 'Маргааш'
+        : dayLabel(d).split(', ').first;
+    return '$day ${o.timeSlot}';
+  }
   return 'Аль болох хурдан';
 }
 

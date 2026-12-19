@@ -163,14 +163,33 @@ class Badge2 extends StatelessWidget {
   );
 }
 
-/// Цагаан дугуй буцах товч (зураг дээр)
+/// Цагаан буцах товч (зураг дээр), зөөлөн сүүдэртэй (demo .fixb)
 class BackCircle extends StatelessWidget {
   final Color color;
   const BackCircle({super.key, this.color = C.ink});
 
   @override
-  Widget build(BuildContext context) =>
-      IconBtn('back', label: 'Буцах', bg: Colors.white, color: color, onTap: () => Navigator.of(context).maybePop());
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: const [BoxShadow(color: Color(0x2926110F), blurRadius: 14, offset: Offset(0, 4))],
+    ),
+    child: IconBtn('back', label: 'Буцах', bg: const Color(0xF0FFFFFF), color: color, onTap: () => Navigator.of(context).maybePop()),
+  );
+}
+
+/// Гүйлгэдэг хуудсанд буцах товч зүүн дээд буланд тогтмол үлдэнэ (demo fixBack).
+/// Хуудасны Stack-ийн сүүлийн хүүхэд: агуулгын дээр, bottom sheet (тусдаа route)-ийн доор.
+class FixedBack extends StatelessWidget {
+  final Color color;
+  const FixedBack({super.key, this.color = C.ink});
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+    left: 16,
+    top: MediaQuery.paddingOf(context).top + 2,
+    child: BackCircle(color: color),
+  );
 }
 
 /// .hd: буцах товч + гарчиг
@@ -476,6 +495,8 @@ Future<T?> showSheet<T>(BuildContext context, {required String title, required W
     barrierLabel: 'Хаах',
     showDragHandle: false,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+    // Өндөр sheet дэлгэцийн 86%-аас хэтрэхгүй, дотроо гүйлгэнэ (demo .sheet{max-height:86%})
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .86),
     sheetAnimationStyle: still
         ? AnimationStyle.noAnimation
         : const AnimationStyle(duration: Duration(milliseconds: 320), reverseDuration: Duration(milliseconds: 240), curve: ease),

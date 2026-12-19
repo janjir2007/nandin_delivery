@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { DataView } from "@/components/states";
 import { api, toQuery } from "@/lib/api";
 import {
-  awaitingPayment, CANCEL_REASONS, dayLabel, kg, money, optionText, PAYMENT_LABEL, qty, REJECT_REASONS, STATUS_LABEL, time, ubDate,
+  awaitingPayment, CANCEL_REASONS, kg, money, optionText, PAYMENT_LABEL, qty, REJECT_REASONS, STATUS_LABEL, time, ubDate, whenText,
 } from "@/lib/format";
 import { errorText, invalidate, POLL_MS, useBusy, useFetch } from "@/lib/hooks";
 import { beep } from "@/lib/sound";
@@ -126,7 +126,6 @@ export function OrdersBoard() {
   );
 }
 
-const whenText = (o: Order) => (o.type === "ts" && o.deliveryDate ? `Урьдчилсан, ${dayLabel(o.deliveryDate)}` : o.asap ? "Аль болох хурдан" : o.timeSlot);
 const itemsText = (o: Order) => o.items.map((i) => `${i.productName} ${i.unit === "piece" ? `${i.quantity} ш` : kg(i.weighedKg ?? i.quantity)}`).join(", ");
 
 function Collect({ order }: { order: Order }) {

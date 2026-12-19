@@ -22,7 +22,7 @@ module.exports = sequelize.define('Order', {
   phone: need(),
   customerName: str(),
   note: str(),
-  // Цагаан сар: зөвхөн өдөр. Энгийн: asap эсвэл timeSlot ("18:00–19:00")
+  // Цагаан сар: зөвхөн өдөр. Энгийн: asap, эсвэл deliveryDate (өнөөдөр/маргааш) + timeSlot ("18:00–19:00")
   deliveryDate: { type: DataTypes.DATEONLY, allowNull: true },
   asap: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
   timeSlot: str(),

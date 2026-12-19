@@ -69,8 +69,25 @@ export async function product(code: string) {
 
 export type OrderRow = { id: number; number: number; status: string; total: number; toCollect?: number; rejectReason: string; items: { id: number; total: number }[]; qpayInvoiceId?: string };
 
+// Маргааш (УБ цагаар) YYYY-MM-DD
+export function ubTomorrow() {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Ulaanbaatar", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map((x) => [x.type, x.value]),
+  );
+  const d = new Date(`${p.year}-${p.month}-${p.day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+// Хүргэх цаг заавал. "Аль болох хурдан" зөвхөн ажлын цагт тул тест хэзээ ч ажиллахаар маргаашийн цагийг товлоно.
 export async function order(c: Customer, body: Record<string, unknown>) {
-  return ok(call<OrderRow>("POST", "/api/app/orders", { token: c.token, body: { addressId: c.addressId, paymentMethod: "cash", ...body } }), 201);
+  return ok(
+    call<OrderRow>("POST", "/api/app/orders", {
+      token: c.token,
+      body: { addressId: c.addressId, paymentMethod: "cash", deliveryDate: ubTomorrow(), timeSlot: "10:00–11:00", ...body },
+    }),
+    201,
+  );
 }
 
 export async function staffToken(code: string) {

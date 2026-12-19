@@ -18,10 +18,15 @@ test("owner sets and clears Tsagaan Sar delivery days; the app sees them", async
     await expect(page.getByText("Цагаан сарын өдрүүд хадгалагдлаа")).toBeVisible();
     await expect.poll(async () => (await call<Settings>("GET", "/api/app/settings")).body).toMatchObject({ tsFrom: "2027-02-02", tsTo: "2027-02-07" });
 
-    // Серверийн шалгалт: 31 хоногоос урт
+    // 90 хоног хүртэл болно (1/1 – 2/7 = 38 хоног)
     await from.fill("2027-01-01");
     await form.getByRole("button", { name: "Хадгалах" }).click();
-    await expect(page.getByText("Цагаан сарын хүргэлт 31 хоногоос урт байж болохгүй.")).toBeVisible();
+    await expect.poll(async () => (await call<Settings>("GET", "/api/app/settings")).body).toMatchObject({ tsFrom: "2027-01-01", tsTo: "2027-02-07" });
+
+    // Серверийн шалгалт: 90 хоногоос урт (11/1 – 2/7)
+    await from.fill("2026-11-01");
+    await form.getByRole("button", { name: "Хадгалах" }).click();
+    await expect(page.getByText("Цагаан сарын хүргэлт 90 хоногоос урт байж болохгүй.")).toBeVisible();
 
     await form.getByRole("button", { name: "Цэвэрлэх" }).click();
     await form.getByRole("button", { name: "Хадгалах" }).click();
