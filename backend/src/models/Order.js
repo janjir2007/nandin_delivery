@@ -41,6 +41,8 @@ module.exports = sequelize.define('Order', {
   refundAmount: int(0),
   // Төлсний дараа жинлээд дүн өссөн бол хүргэлтийн үед авах зөрүү
   dueAmount: int(0),
+  // Хүргэлтийн ажилтан хаалган дээр авсан дүн (хүргэгдэх үеийн toCollect). Өдрийн тайланд.
+  collectedAmount: int(0),
   pointsEarned: int(0),
   cancelReason: str(),
   rejectReason: str(),
