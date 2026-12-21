@@ -17,6 +17,12 @@ npm run dev                  # http://localhost:3000
 Backend (`backend/`) асаалттай, `npm run seed` хийсэн байх ёстой. Нэвтрэх: backend/.env-ийн `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 Backend-ийн `CORS_ORIGIN`-д `http://localhost:3000` байна.
 
+## Нийтийн хуудас
+
+| | |
+|---|---|
+| `/privacy` | Нууцлалын бодлого (нэвтрэлт шаарддаггүй). App Store / Play Store-д өгөх URL: `https://king.nandinmeat.mn/privacy`. Холбоо барих имэйл: `NEXT_PUBLIC_SUPPORT_EMAIL` (өгөөгүй бол `info@nandinmeat.mn`). |
+
 ## Хуудсууд
 | | |
 |---|---|
