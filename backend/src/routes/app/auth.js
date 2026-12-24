@@ -28,7 +28,7 @@ const CODE_TTL_MS = 5 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
 // Утас + нууц үгээр нэвтрэх (Verify.mn зөвхөн бүртгэлд)
-router.post('/login', ...smsVerifyLimit(), async (req, res) => {
+router.post('/login', smsVerifyLimit(), async (req, res) => {
   res.json(await customerLogin(Customer, req.body));
 });
 
