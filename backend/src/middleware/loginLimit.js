@@ -56,3 +56,18 @@ exports.smsSendLimits = () => [
 exports.smsVerifyLimit = () => limiter({
   windowMs: 15 * MIN, limit: 10, key: (req) => `${ip(req)}|${field(req, 'phone')}`, message: TOO_MANY,
 });
+
+// Verify.mn session эхлүүлэх: сервер SMS илгээхгүй (хэрэглэгч 144773 руу илгээнэ). Зөвхөн session үүсгэхэд хязгаар.
+const VERIFY_START_MSG = 'Баталгаажуулах хүсэлт хэт олон. 15 минутын дараа дахин оролдоно уу.';
+exports.verifyMnStartLimits = () => [
+  limiter({
+    windowMs: 15 * MIN,
+    limit: 20,
+    count: 'all',
+    key: (req) => `verifymn|${field(req, 'phone')}`,
+    message: VERIFY_START_MSG,
+  }),
+  limiter({
+    windowMs: 60 * MIN, limit: 80, count: 'all', key: ip, message: 'Хэт олон хүсэлт ирлээ. Түр хүлээгээд дахин оролдоно уу.',
+  }),
+];

@@ -13,7 +13,7 @@ const { clock, today } = require('../../services/dates');
 const { SMS_PER_DAY } = require('../../config/constants');
 const { validate, passwordRule, MIN_PASSWORD } = require('../../services/validate');
 const { ApiError } = require('../../services/errors');
-const { smsSendLimits, smsVerifyLimit } = require('../../middleware/loginLimit');
+const { smsSendLimits, smsVerifyLimit, verifyMnStartLimits } = require('../../middleware/loginLimit');
 const {
   isMock: verifyMock,
   createVerifyMnSession,
@@ -92,7 +92,7 @@ router.post('/verify', smsVerifyLimit(), async (req, res) => {
 });
 
 // Verify.mn — зөвхөн бүртгэлийн утас баталгаажуулалт
-router.post('/verify/start', ...smsSendLimits(), async (req, res) => {
+router.post('/verify/start', ...verifyMnStartLimits(), async (req, res) => {
   pruneVerifySessions();
   const { phone } = validate(req.body, { phone: { label: 'Утас', type: 'phone', required: true } });
   const existing = await Customer.findOne({ where: { phone } });
