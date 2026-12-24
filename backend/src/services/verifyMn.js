@@ -64,7 +64,8 @@ async function createVerifyMnSession(phone) {
         body: JSON.stringify({
           phone: normalized,
           text,
-          responseSms: 'NandinMeat: Баталгаажлаа. Баярлалаа.',
+          // verify.mn: responseSms — зөвхөн ASCII (англи үсэг, тоо, тэмдэгт)
+          responseSms: 'NandinMeat: Verification received. Thank you.',
         }),
       });
     } catch (cause) {
