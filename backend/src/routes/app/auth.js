@@ -95,6 +95,9 @@ router.post('/verify', smsVerifyLimit(), async (req, res) => {
 router.post('/verify/start', ...verifyMnStartLimits(), async (req, res) => {
   pruneVerifySessions();
   const { phone } = validate(req.body, { phone: { label: 'Утас', type: 'phone', required: true } });
+  if (!/^[6-9]\d{7}$/.test(phone)) {
+    throw new ApiError(400, 'Монгол утасны дугаар буруу (8 орон, 6–9-өөр эхэлнэ).');
+  }
   const existing = await Customer.findOne({ where: { phone } });
   if (existing?.passwordHash) {
     throw new ApiError(409, 'Энэ дугаар аль хэдийн бүртгэлтэй. Нэвтэрнэ үү.');

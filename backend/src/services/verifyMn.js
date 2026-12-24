@@ -14,7 +14,9 @@ function isMock() {
 
 function apiKey() {
   const key = (process.env.VERIFY_MN_API_KEY || '').trim();
-  if (!key) throw new ApiError(500, 'VERIFY_MN_API_KEY тохируулаагүй байна.');
+  if (!key) {
+    throw new ApiError(503, 'Утас баталгаажуулах үйлчилгээ тохируулагдаагүй байна (VERIFY_MN_API_KEY).');
+  }
   return key;
 }
 
@@ -54,18 +56,27 @@ async function createVerifyMnSession(phone) {
 
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const text = sixDigitCode();
-    const res = await fetch(`${VERIFY_MN_BASE}/sessions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        phone: normalized,
-        text,
-        responseSms: 'NandinMeat: Баталгаажлаа. Баярлалаа.',
-      }),
-    });
+    let res;
+    try {
+      res = await fetch(`${VERIFY_MN_BASE}/sessions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+        body: JSON.stringify({
+          phone: normalized,
+          text,
+          responseSms: 'NandinMeat: Баталгаажлаа. Баярлалаа.',
+        }),
+      });
+    } catch (cause) {
+      console.error('verify.mn fetch алдаа:', cause);
+      throw new ApiError(503, 'Verify.mn-тэй холбогдож чадсангүй. Интернэт эсвэл API түлхүүрээ шалгана уу.');
+    }
     const body = await readJson(res);
 
     if (res.ok) {
+      if (!body.sessionId) {
+        throw new ApiError(503, 'Verify.mn-ээс буруу хариу ирлээ (sessionId байхгүй).');
+      }
       return {
         sessionId: body.sessionId,
         phone: body.phone || normalized,
@@ -80,8 +91,11 @@ async function createVerifyMnSession(phone) {
       lastError = new ApiError(409, body.message || 'Идэвхтэй SESSION байна, шинэ код үүсгэж байна');
       continue;
     }
-    if (res.status === 401) throw new ApiError(500, 'VERIFY_MN_API_KEY буруу эсвэл хүчингүй');
-    throw new ApiError(res.status >= 400 ? res.status : 500, body.message || 'verify.mn session үүсгэж чадсангүй');
+    if (res.status === 401) {
+      throw new ApiError(503, 'VERIFY_MN_API_KEY буруу эсвэл хүчингүй байна.');
+    }
+    const msg = body.message || 'Verify.mn session үүсгэж чадсангүй';
+    throw new ApiError(res.status >= 400 && res.status < 500 ? res.status : 503, msg);
   }
   throw lastError || new ApiError(409, 'Идэвхтэй SESSION байна. Хэсэг хүлээгээд дахин оролдоно уу');
 }
@@ -92,7 +106,13 @@ async function getVerifyMnSession(sessionId) {
     return { sessionStatus: 'VERIFIED', verifiedAt: new Date().toISOString() };
   }
 
-  const res = await fetch(`${VERIFY_MN_BASE}/sessions/${encodeURIComponent(sessionId)}`);
+  let res;
+  try {
+    res = await fetch(`${VERIFY_MN_BASE}/sessions/${encodeURIComponent(sessionId)}`);
+  } catch (cause) {
+    console.error('verify.mn fetch алдаа:', cause);
+    throw new ApiError(503, 'Verify.mn-тэй холбогдож чадсангүй.');
+  }
   const body = await readJson(res);
   if (res.status === 404) throw new ApiError(404, 'SESSION олдсонгүй');
   if (!res.ok) {

@@ -1,4 +1,5 @@
 const multer = require('multer');
+const { ApiError } = require('../services/errors');
 
 function uniqueMessage(err) {
   const fields = Object.keys(err.fields || {}).join(',');
@@ -21,12 +22,20 @@ function status(err) {
       return [409, uniqueMessage(err)];
     case 'SequelizeForeignKeyConstraintError':
       return [409, 'Холбоотой мэдээлэл байгаа тул энэ үйлдлийг хийх боломжгүй.'];
-    case 'SequelizeDatabaseError':
-      if (err.original?.code === '23001') return [409, 'Холбоотой мэдээлэл байгаа тул энэ үйлдлийг хийх боломжгүй.'];
+    case 'SequelizeDatabaseError': {
+      const pg = err.original?.code;
+      if (pg === '23001') return [409, 'Холбоотой мэдээлэл байгаа тул энэ үйлдлийг хийх боломжгүй.'];
+      if (pg === '42703') {
+        return [503, 'Өгөгдлийн сангийн бүтэц хуучин байна. Сервер дээр npm run migrate ажиллуулна уу.'];
+      }
       break;
+    }
     case 'SequelizeValidationError':
       return [400, 'Илгээсэн мэдээлэл буруу байна.'];
     default:
+  }
+  if (err instanceof ApiError && err.status >= 400 && err.status < 600) {
+    return [err.status, err.message];
   }
   if (err.status >= 400 && err.status < 600 && err.status !== 500) {
     // Монгол бус (express, body-parser г.м-ийн) мессежийг гаргахгүй
