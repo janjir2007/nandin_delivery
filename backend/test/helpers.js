@@ -80,15 +80,25 @@ const expectOk = (res, status = 200) => {
   return res.body;
 };
 
-// SMS-ээр нэвтэрч, нэр, хаяг оруулсан захиалагч
+const DEMO_PASSWORD = 'demo12345';
+
+async function registerCustomer({ phone = nextPhone(), password = DEMO_PASSWORD, name = 'Тест Захиалагч' } = {}) {
+  const start = expectOk(await api('POST', '/api/app/auth/verify/start', { body: { phone } }));
+  const poll = expectOk(await api('GET', `/api/app/auth/verify/${start.sessionId}`));
+  if (!poll.registerToken) throw new Error('registerToken алга');
+  return expectOk(await api('POST', '/api/app/auth/register', {
+    body: { registerToken: poll.registerToken, password, name },
+  }));
+}
+
+// Verify.mn + нууц үгээр бүртгэж, хаяг нэмсэн захиалагч
 async function customer({ name = 'Тест Захиалагч', phone = nextPhone() } = {}) {
-  expectOk(await api('POST', '/api/app/auth/send-code', { body: { phone } }));
-  const v = expectOk(await api('POST', '/api/app/auth/verify', { body: { phone, code: '1234' } }));
-  if (name) expectOk(await api('PUT', '/api/app/me', { token: v.token, body: { name } }));
-  const addr = expectOk(await api('POST', '/api/app/addresses', { token: v.token, body: { label: 'Гэр', text: 'Хан-Уул, 15-р хороо' } }), 201);
-  return {
-    id: v.customer.id, phone, token: v.token, addressId: addr.id,
-  };
+  const v = await registerCustomer({ phone, name });
+  const addr = expectOk(await api('POST', '/api/app/addresses', {
+    token: v.token,
+    body: { label: 'Гэр', text: 'Хан-Уул, 15-р хороо' },
+  }), 201);
+  return { id: v.customer.id, phone, token: v.token, addressId: addr.id };
 }
 
 const tokens = {};
@@ -137,6 +147,6 @@ async function order(c, body) {
 const setOrderStatus = (id, status, reason) => db.Order.update({ status, ...(reason && { cancelReason: reason }) }, { where: { id } });
 
 module.exports = {
-  setup, teardown, seededTs: () => seededTs, api, expectOk, customer, staff, admin, product, order, setOrderStatus, nextIp, nextPhone, at, realToday, db, dates,
+  setup, teardown, seededTs: () => seededTs, api, expectOk, customer, registerCustomer, DEMO_PASSWORD, staff, admin, product, order, setOrderStatus, nextIp, nextPhone, at, realToday, db, dates,
   base: () => base,
 };

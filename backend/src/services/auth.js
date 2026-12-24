@@ -52,6 +52,50 @@ async function staffLogin(Staff, body) {
   return { token: signToken(staff, 'staff'), staff };
 }
 
+const { MIN_PASSWORD } = require('./validate');
+
+function signRegisterToken(phone, sessionId) {
+  return jwt.sign(
+    { type: 'register', phone, sid: sessionId },
+    jwtSecret,
+    { algorithm: 'HS256', expiresIn: '15m' },
+  );
+}
+
+function verifyRegisterToken(token) {
+  try {
+    const payload = jwt.verify(token, jwtSecret, { algorithms: ['HS256'] });
+    if (payload.type !== 'register' || !payload.phone || !payload.sid) return null;
+    return { phone: payload.phone, sessionId: payload.sid };
+  } catch {
+    return null;
+  }
+}
+
+// Бүртгэлтэй захиалагч: утас + нууц үг
+async function customerLogin(Customer, body) {
+  const { phone, password } = validate(body, {
+    phone: { label: 'Утас', type: 'phone', required: true },
+    password: { label: 'Нууц үг', type: 'password', raw: true, required: true, min: MIN_PASSWORD, max: 72 },
+  });
+  const customer = await Customer.findOne({ where: { phone } });
+  const ok = customer?.passwordHash
+    ? await customer.checkPassword(password)
+    : await bcrypt.compare(password, DUMMY_HASH);
+  if (!customer || !customer.passwordHash || !ok) {
+    throw new ApiError(401, 'Утас эсвэл нууц үг буруу байна.');
+  }
+  return { token: signToken(customer, 'customer'), customer };
+}
+
 module.exports = {
-  adminLogin, staffLogin, signToken, verifyToken, TOKEN_TTL, DUMMY_HASH,
+  adminLogin,
+  staffLogin,
+  customerLogin,
+  signToken,
+  verifyToken,
+  signRegisterToken,
+  verifyRegisterToken,
+  TOKEN_TTL,
+  DUMMY_HASH,
 };

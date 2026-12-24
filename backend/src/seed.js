@@ -57,6 +57,11 @@ async function seed(transaction, { admin = true } = {}) {
   const { addresses, ...c } = data.customer;
   const [customer, newCustomer] = await Customer.findOrCreate({ where: { phone: c.phone }, defaults: c, transaction });
   count('customers', newCustomer);
+  const demoPass = process.env.CUSTOMER_DEMO_PASSWORD || 'demo12345';
+  if (!customer.passwordHash) {
+    await customer.setPassword(demoPass);
+    await customer.save({ transaction });
+  }
   if (newCustomer) {
     await Address.bulkCreate(addresses.map((a) => ({ ...a, customerId: customer.id })), { transaction });
   }

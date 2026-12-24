@@ -4,13 +4,14 @@ const assert = require('node:assert/strict');
 const { productionProblems } = require('../src/config/checks');
 const sms = require('../src/services/sms');
 
-test('production refuses mock or unset QPAY_MODE / SMS_MODE', () => {
+test('production refuses mock or unset QPAY_MODE / SMS_MODE / VERIFY_MN_API_KEY', () => {
   const prod = (env) => productionProblems({ NODE_ENV: 'production', ...env });
-  assert.equal(prod({}).length, 2);
-  assert.equal(prod({ QPAY_MODE: 'mock', SMS_MODE: 'mock' }).length, 2);
+  assert.equal(prod({}).length, 3);
+  assert.equal(prod({ QPAY_MODE: 'mock', SMS_MODE: 'mock' }).length, 3);
   assert.match(prod({ QPAY_MODE: 'live', SMS_MODE: 'mock' })[0], /SMS_MODE=mock/);
   assert.match(prod({ QPAY_MODE: '', SMS_MODE: 'live' })[0], /QPAY_MODE=\(хоосон\)/);
-  assert.deepEqual(prod({ QPAY_MODE: 'live', SMS_MODE: 'live' }), []);
+  assert.match(prod({ QPAY_MODE: 'live', SMS_MODE: 'live', VERIFY_MN_API_KEY: '' }).join('\n'), /VERIFY_MN_API_KEY/);
+  assert.deepEqual(prod({ QPAY_MODE: 'live', SMS_MODE: 'live', VERIFY_MN_API_KEY: 'key' }), []);
 });
 
 test('development and tests keep mock as the default', () => {
